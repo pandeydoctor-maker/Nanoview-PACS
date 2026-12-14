@@ -39,6 +39,31 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--paper)}
 .tag{padding:2px 8px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12px}
 .price .big{font-size:34px;font-weight:600}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+
+dialog.rpt{width:min(940px,96vw);max-height:94vh;padding:0;background:#fff;color:#111;border:1px solid #888;border-radius:10px;overflow:hidden}
+dialog.rpt[open]{display:flex;flex-direction:column}
+.rpt .rh{padding:12px 18px;background:#fff3cd;color:#5c4400;font-size:13px;border-bottom:1px solid #e0c36a}
+.rpt .rb{padding:14px 18px;overflow:auto;flex:1}
+.rpt h2{margin:0 0 4px;font-size:20px}.rpt .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 16px;margin:8px 0 14px;font-size:13px;color:#333}
+.rpt .meta b{display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.04em}
+.rpt label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+.rpt textarea,.rpt input,.rpt select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#111}
+.rpt textarea{min-height:76px;resize:vertical}.rpt textarea.big{min-height:150px}
+.rpt .row2{display:grid;grid-template-columns:1fr 200px;gap:12px}
+.rpt .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.rpt button{font:inherit;font-size:13px;padding:7px 12px;border-radius:6px;border:1px solid #666;background:#f3f3f3;color:#111;cursor:pointer}
+.rpt button.p{background:#0e7c86;color:#fff;border-color:#0e7c86}.rpt button:disabled{opacity:.5;cursor:not-allowed}
+.rpt .imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.rpt figure{margin:0;width:200px}.rpt figure img{width:200px;height:auto;background:#000;display:block;border-radius:4px}
+.rpt figcaption{font-size:12px}.rpt figure input{margin-top:4px;font-size:12px;padding:4px 6px}
+.rpt .note{font-size:12px;color:#555;margin:6px 0}.rpt .foot{padding:10px 18px;border-top:1px solid #ccc;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.rpt .ms{font-size:12px;color:#0a5a30;min-height:16px}
+@media print{body.printing-rpt>*:not(dialog.rpt){display:none!important}body.printing-rpt dialog.rpt{position:static;width:auto;max-height:none;border:0;display:block;overflow:visible}body.printing-rpt .rpt .noprint{display:none!important}body.printing-rpt .rpt .rb{overflow:visible}.rpt textarea,.rpt input,.rpt select{border:0;padding:0;resize:none}}
+.rpt .rtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rpt .rtop h2{margin:0}.rpt .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.04em}.rpt .bd{background:#fff3cd;color:#5c4400;border:1px solid #e0c36a}.rpt .bf{background:#1d6b3a;color:#fff}
+.rpt .rtop select.vs{width:auto;margin-left:auto}.rpt .rh.fin{background:#e3f1e6;color:#14522b;border-bottom:2px solid #1d6b3a}
+.rpt .finline{margin:8px 0 2px;font-size:13px}.rpt .hex{font:12px ui-monospace,monospace;word-break:break-all;background:#f3f3f3;padding:6px 8px;border-radius:4px;margin-bottom:6px}
+.rpt .fzp{border:2px solid #1d6b3a;border-radius:8px;padding:12px 14px;margin:12px 0;background:#f3faf5}.rpt .fzp[hidden]{display:none}.rpt .chk{display:flex;align-items:center;gap:6px;font-weight:400}
+.rpt textarea:disabled,.rpt input:disabled,.rpt select:disabled{background:#f6f6f6;color:#111;opacity:1;-webkit-text-fill-color:#111}.rpt button.fz{background:#1d6b3a;color:#fff;border-color:#1d6b3a}
+@media print{body.printing-rpt .rpt .rh.fin{border:2px solid #1d6b3a}body.printing-rpt .rpt .fzp{display:none!important}body.printing-rpt .rpt .badge{border:1px solid #000;color:#000!important;background:none!important}body.printing-rpt .rpt .ms{display:none}}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:22px;width:min(420px,92vw)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h3{margin:0 0 6px}dialog input[type=email],dialog input[type=password]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
 .drop{display:block;border:2px dashed var(--line);border-radius:8px;padding:34px 12px;text-align:center;color:var(--mute);cursor:pointer}.drop:hover,.drop.on{border-color:var(--teal);color:var(--ink)}
 .btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -97,11 +122,11 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 .albums button{display:flex;justify-content:space-between;gap:8px;background:transparent;color:var(--tx);border:0;border-radius:5px;padding:6px 8px;font:inherit;text-align:left;cursor:pointer}
 .albums button:hover{background:#34363b}.albums button[aria-pressed="true"]{background:var(--sel);color:#fff}
 .albums b{font-weight:400;opacity:.75}
-.dbtable{flex:1;min-width:0;overflow:auto;background:var(--g0)}
+.dbtable .rowrep{font:inherit;font-size:12px;padding:2px 6px;border-radius:5px;border:1px solid #3a8f9a;background:transparent;color:#7fd3de;cursor:pointer}.dbtable .rowrep:hover,.dbtable .rowrep:focus-visible{background:#0e7a86;color:#fff}.dbtable{flex:1;min-width:0;overflow:auto;background:var(--g0)}
 .dbwin table{min-width:560px;font-size:13px}
-.dbwin th,.dbwin td{border-bottom:1px solid #2a2c30;color:var(--tx);padding:7px 12px}
-.dbwin th{position:sticky;top:0;background:#3a3c41;padding:0;font-weight:500;border-bottom:1px solid var(--ln)}
-.dbwin th button{display:block;width:100%;padding:7px 12px;background:transparent;border:0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.dbwin th,.dbwin td{border-bottom:1px solid #2a2c30;color:var(--tx);padding:7px 7px}
+.dbwin th{position:sticky;top:0;background:#3a3c41;padding:0;font-weight:500;border-bottom:1px solid var(--ln)}.dbwin th:not([data-k]){padding:7px 2px}.dbwin td:nth-last-child(-n+3){padding:7px 2px}.dbwin td:nth-child(3){white-space:normal;width:105px}
+.dbwin th button{display:block;width:100%;padding:7px 7px;background:transparent;border:0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
 .dbwin th button:hover{background:#45484e}
 .dbwin th[aria-sort="ascending"] button:after{content:" \25B2";font-size:9px}.dbwin th[aria-sort="descending"] button:after{content:" \25BC";font-size:9px}
 .dbwin tr.row:nth-child(even) td{background:#222428}
@@ -112,18 +137,96 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 .prev{width:204px;flex:none;background:var(--g1);border-left:1px solid var(--ln);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .prev canvas{width:178px;height:178px;background:#000;border-radius:4px}
 .prev p{margin:0;font-size:12px;color:var(--tx2)}.prev strong{display:block;color:var(--tx);font-weight:500;font-size:13px}
+#prof{display:none;align-items:center;gap:8px;margin-left:14px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid #b8c9cc;background:#fff;color:#12333a;font:inherit;font-size:14px;cursor:pointer}#prof[hidden]{display:none!important}body.signed #prof{display:inline-flex}#prof:hover{background:#eef6f7}#pav{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0e7c86;color:#fff;font-size:12px;font-weight:600}#pnm{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pwrap{position:relative;display:inline-block}#pmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:#fff;border:1px solid #b8c9cc;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;z-index:60}#pmenu[hidden]{display:none}#pmenu .pmh{padding:8px 10px;font-size:12px;color:#5b7176;border-bottom:1px solid #e2ecee;margin-bottom:4px;word-break:break-all}#pmenu button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#12333a;cursor:pointer}#pmenu button:hover,#pmenu button:focus-visible{background:#e8f3f4}
+.band{background:radial-gradient(900px 480px at 82% 12%,rgba(14,124,134,.14),rgba(14,124,134,0) 65%),linear-gradient(var(--card),var(--paper));color:var(--ink);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;padding:30px 0 70px}
+.hero h1{margin:8px 0 16px;max-width:none;font-size:clamp(36px,5.2vw,62px);line-height:1.04;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.hero .lead{color:var(--mute);font-size:17px;max-width:32em}.eyebrow{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}.cta .btn{margin:0;padding:11px 20px}.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)!important}.btn.ghost:hover{background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 20px;padding:0}.chips li{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.legal{font-size:12.5px;color:var(--mute);margin:0;max-width:34em}
+.hwin{margin:0}.hw{background:#2b2d31;border:1px solid #0b0c0d;border-radius:12px;overflow:hidden;box-shadow:0 34px 70px rgba(18,48,58,.32),0 6px 16px rgba(18,48,58,.18),0 0 0 1px #3d4046 inset}
+.hwt{display:flex;align-items:center;height:30px;padding:0 12px;background:linear-gradient(#4d5056,#3a3c41);border-bottom:1px solid #0f1012;color:#aab0b7;font-size:12px}.hwt span:last-child{margin:0 auto;padding-right:50px}
+.hwtools{display:flex;gap:4px;padding:7px 8px;background:linear-gradient(#3b3d42,#323438);border-bottom:1px solid #0f1012}.hwtools b{font-weight:500;font-size:11.5px;padding:4px 10px;border-radius:5px;color:#cfd3d8}.hwtools b.on{background:#0e7c86;color:#fff}
+.hwm{display:flex;background:#000}.hws{display:flex;flex-direction:column;gap:6px;padding:6px;background:#1c1d20;border-right:1px solid #0f1012}.hws canvas{width:56px;height:56px;border:1px solid #3a3c41;border-radius:3px}.hws canvas:first-child{border-color:#0e7c86}
+#hc{width:100%;height:auto;display:block;min-width:0}.hwin figcaption{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding:18px 0 40px}.hws{display:none}}
+body.signed .band{border-bottom:1px solid var(--line)}body.signed .band .wrap{padding-bottom:0}
+#home{padding:6px 16px 6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(18,48,58,.08);font-size:18px}#home span{font-weight:400;color:var(--mute)}#home:hover{background:var(--paper)}#home:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#navlinks{display:flex;align-items:center;gap:2px;flex-wrap:wrap}#navlinks a{margin:0!important;padding:7px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:15px}#navlinks a:hover{background:var(--card);color:var(--ink)}#navlinks a.btn{padding:8px 16px;margin-left:6px!important;color:#fff!important}#navlinks a.btn:hover{background:var(--teal);filter:brightness(1.1)}
+.nsep{width:1px;height:20px;background:var(--line);margin:0 8px}
+@media (max-width:760px){#navlinks{width:100%}.nsep{display:none}}
+body.signed #restech,body.signed #respacs,body.signed #resris,body.signed #reslib,body.signed #resplug,body.signed #resdev,body.signed #resblog,body.signed #resdoc,body.signed #ressample,body.signed #resfmt,body.signed #ressoup,body.signed #ddres,body.signed #ddprod,body.signed #prserver,body.signed #prcloud,body.signed #prhybrid,body.signed #prweb,body.signed #prus,body.signed #prstt,body.signed #prris,body.signed #prhims,body.signed #prtele,body.signed #prwallet,body.signed #supstart,body.signed #suptut,body.signed #suphelp,body.signed #supfaq,body.signed #supprivacy,body.signed #supkb,body.signed #ddsup,body.signed #resources,body.signed #support,body.signed #about,body.signed #account,body.signed #signuppage,body.signed .nsep,body.signed #signup,#overview{display:none}body.ovp #overview{display:block}
+body.ovp header#top,body.ovp #viewer,body.ovp #mob,body.ovp #msg,body.ovp #worklist,body.ovp #features,body.ovp #pricing,body.ovp #intended,body.ovp #resources,body.ovp #support,body.ovp #about{display:none}
+#navlinks a[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.ovhead{padding:30px 0 6px;max-width:44em}.ovhead h2{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.ovrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line)}.ovrow.flip .ovtext{order:2}
+.ovtext h3{font-size:26px;margin:0 0 10px;letter-spacing:-.01em}.ovtext p{color:var(--mute);margin:0 0 14px}.ovtext ul{margin:0;padding:0 0 0 18px;color:var(--ink)}.ovtext li{margin:4px 0}
+.ovfig{margin:0}.ovfig figcaption{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+.ovfig .hw{box-shadow:0 24px 50px rgba(18,48,58,.26),0 4px 12px rgba(18,48,58,.14)}
+.ovdb{background:#1c1d20;padding:10px}.ovalb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ovalb b{font-weight:500;font-size:11.5px;padding:3px 10px;border-radius:5px;color:#aab0b7}.ovalb b.on{background:#0e7c86;color:#fff}.ovalb i{font-style:normal;opacity:.7;margin-left:4px}
+.hwm canvas#oc1{width:100%;height:auto;display:block}.ovdb table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;color:#e8eaec}.ovdb th{text-align:left;font-weight:500;color:#aab0b7;padding:6px 8px;background:#3a3c41}.ovdb td{padding:7px 8px;border-bottom:1px solid #2a2c30}.ovdb tr.on td{background:#0e7c86}.ovdb th:nth-child(1){width:30%}.ovdb th:nth-child(2){width:11%}.ovdb th:nth-child(3){width:33%}.ovdb td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovdb u{text-decoration:none;font-size:11px;padding:2px 8px;border-radius:999px;background:#2f3136;border:1px solid #4a4d54}
+.ovroi{background:#1c1d20;padding:8px;display:flex;flex-direction:column;gap:6px}.ovroi div{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;background:#2b2d31;color:#e8eaec;font-size:12.5px}.ovroi span{color:#aab0b7}.ovroi em{font-style:normal;color:#f0b429;font-weight:500}
+.ovmpr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#2b2d31;padding:12px;border-radius:12px;box-shadow:0 24px 50px rgba(18,48,58,.26)}.ovmpr div{position:relative}.ovmpr canvas{width:100%;height:auto;display:block;background:#000;border-radius:4px;border:1px solid #0f1012}.ovmpr span{position:absolute;left:8px;top:6px;font-size:11px;color:#8ee0ea}
+.ovrep{background:#fff;border:1px solid #bbb;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px rgba(18,48,58,.2);color:#111}.ovrb{background:#fff3cd;color:#5c4400;font-size:12px;padding:9px 14px;border-bottom:1px solid #e0c36a}.ovrbody{padding:14px 16px 18px;position:relative}.ovrbody h4{margin:10px 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#555}.ovrbody p{margin:0;font-size:14px;color:#111}.ovst{position:absolute;right:14px;top:12px;font-size:11px;font-weight:600;padding:3px 10px;border:1px solid #888;border-radius:999px;color:#555}
+.ovh3{font-size:26px;margin:40px 0 0;letter-spacing:-.01em}.ovgrid{margin-top:16px}.ovnot{margin-top:16px}.ovnot p{color:var(--mute);margin:0}.ovcta{margin:26px 0 8px}
+.ovrow>*{min-width:0}.ovfig .hw{max-width:100%}.ovdb{overflow:hidden}
+@media (max-width:900px){.ovrow{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0}.ovrow.flip .ovtext{order:0}}
+body.signed #overview{display:none!important}
+.pagesec{display:none}
+#ddsup{position:relative;display:inline-block}#ddsup>a::after{content:"";display:inline-block;margin-left:7px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.ddm{display:none;position:absolute;left:0;top:100%;min-width:230px;padding:8px 6px 6px;z-index:60}.ddm::before{content:"";position:absolute;inset:6px 0 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(18,48,58,.2);z-index:-1}
+#ddsup:hover .ddm,#ddsup:focus-within .ddm,#ddsup.open .ddm{display:block}
+#navlinks .ddm a{display:block;margin:0!important;padding:8px 14px;border-radius:8px;font-size:14px;color:var(--ink);white-space:nowrap}#navlinks .ddm a:hover,#navlinks .ddm a:focus-visible{background:var(--paper)}
+.crumb{margin:30px 0 0;font-size:13px;color:var(--mute)}.crumb a{color:var(--teal);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.steps{list-style:none;counter-reset:st;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.steps li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px 18px 62px;position:relative}.steps li::before{content:counter(st);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.steps h3{margin:0 0 4px;font-size:17px}.steps p{margin:0;color:var(--mute);font-size:15px}.note2{margin:18px 0 0;color:var(--mute);font-size:13.5px}
+.acc{margin-top:18px;display:flex;flex-direction:column;gap:10px}.acc details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}.acc summary{cursor:pointer;padding:14px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";color:var(--teal);font-size:20px;line-height:1}.acc details[open] summary::after{content:"\2212"}.acc details p,.acc details ol{margin:0 0 16px;color:var(--mute)}.acc details ol{padding-left:22px}.acc details li{margin:5px 0}
+.suplinks{margin:20px 0 0}.suplinks .card{text-decoration:none;color:inherit;display:block}.suplinks .card:hover{border-color:var(--teal)}.lk{margin-top:10px!important;font-size:14px}.lk a{color:var(--teal)}
+.kbq{width:100%;max-width:460px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--card);color:var(--ink)}
+@media (max-width:760px){#ddsup{display:block;width:100%}.ddm{position:static;padding:0 0 0 12px}.ddm::before{display:none}#ddsup.open .ddm{display:block}#ddsup:hover .ddm{display:none}#ddsup.open:hover .ddm{display:block}}
+body[data-page="sup-start"] #supstart,body[data-page="sup-tut"] #suptut,body[data-page="sup-help"] #suphelp,body[data-page="sup-faq"] #supfaq,body[data-page="sup-privacy"] #supprivacy,body[data-page="sup-kb"] #supkb{display:block}
+#ddprod,#ddsup,#ddres{position:relative;display:inline-block}#ddprod>a::after,#ddres>a::after{content:"";display:inline-block;margin-left:7px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+#ddprod:hover .ddm,#ddprod:focus-within .ddm,#ddprod.open .ddm,#ddres:hover .ddm,#ddres:focus-within .ddm,#ddres.open .ddm{display:block}
+.reft{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}.reft th,.reft td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}.reft th{font-weight:600;background:var(--paper)}.reft tr:last-child td{border-bottom:0}.h3s{margin:26px 0 4px;font-size:18px}
+@media (max-width:760px){#ddprod{display:block;width:100%}#ddprod:hover .ddm{display:none}#ddprod.open .ddm,#ddprod.open:hover .ddm{display:block}#ddres{display:block;width:100%}#ddres:hover .ddm{display:none}#ddres.open .ddm,#ddres.open:hover .ddm{display:block}.reft{font-size:14px}.reft th,.reft td{padding:8px 10px}}
+body[data-page="res-tech"] #restech,body[data-page="res-pacs"] #respacs,body[data-page="res-ris"] #resris,body[data-page="res-lib"] #reslib,body[data-page="res-plug"] #resplug,body[data-page="res-dev"] #resdev,body[data-page="res-blog"] #resblog{display:block}.ddsep{display:block;height:1px;background:var(--line);margin:6px 8px}.bl{margin:8px 0 0;padding-left:20px;color:var(--mute)}.bl li{margin:6px 0}body[data-page="res-doc"] #resdoc,body[data-page="res-sample"] #ressample,body[data-page="res-fmt"] #resfmt,body[data-page="res-soup"] #ressoup{display:block}
+body[data-page] header#top,body[data-page] #viewer,body[data-page] #mob,body[data-page] #msg,body[data-page] #worklist,body[data-page] #features,body[data-page] #pricing,body[data-page] #intended{display:none}
+body[data-page="support"] #support,body[data-page="resources"] #resources,body[data-page="about"] #about,body[data-page="account"] #account,body[data-page="signup"] #signuppage{display:block}
+.ddh{display:block;padding:10px 14px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}.ddw{min-width:270px}#navlinks .ddm a small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.pagesec p.cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}.fgrid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.fgrid label,.flt{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.fi{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);min-width:150px}
+.tw{overflow-x:auto;margin-top:10px}.dt{width:100%;border-collapse:collapse;font-size:14px}.dt th,.dt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.dt th{color:var(--mute);font-weight:500;white-space:nowrap}.dt td button,.dt td select{font:inherit;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;margin:0 4px 4px 0}.dt td button:hover{border-color:var(--teal)}
+.bal{font-size:38px;font-weight:600;margin:6px 0 14px;color:var(--teal)}.pst+.pst{margin-left:6px}
+.pst{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}.pst.na{background:var(--paper);border:1px solid var(--line);color:var(--mute)}.pst.ok{background:var(--teal);color:#fff}
+body[data-page="pr-server"] #prserver,body[data-page="pr-cloud"] #prcloud,body[data-page="pr-hybrid"] #prhybrid,body[data-page="pr-web"] #prweb,body[data-page="pr-us"] #prus,body[data-page="pr-stt"] #prstt,body[data-page="pr-ris"] #prris,body[data-page="pr-hims"] #prhims,body[data-page="pr-tele"] #prtele,body[data-page="pr-wallet"] #prwallet{display:block}
+body[data-page="products"] #features,body[data-page="products"] #pricing,body[data-page="about"] #intended{display:block}
+#navlinks a[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}#navlinks a.btn[aria-current="page"]{background:var(--teal);color:#fff!important;box-shadow:0 0 0 2px var(--line)}
+.authcard{max-width:420px;margin:34px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}.authcard h2{margin:0 0 6px}.authcard p{margin:12px 0 0}.authcard input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink)}.authcard input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}.authcard .hint{margin-top:12px}
+body.signed header#top,body.signed #features,body.signed #pricing,body.signed #intended,body.signed nav a:not(#acct):not(.logo):not(#bk){display:none}body.signed:not(.inview) #viewer,body.signed:not(.inview) #mob,body.signed:not(.inview) #msg{display:none}#bk{display:none}body.signed.inview #bk{display:inline-block}
 @media (max-width:900px){.thumbs,.roip,.prev{display:none}.dbbody{flex-direction:column}.albums{width:auto;flex-direction:row;overflow:auto}.work{height:clamp(360px,60vh,560px)}.tbar .sel{padding:0}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><a class="logo" href="#top"><i></i>NanoView PACS</a>
-<div><a href="#viewer">Viewer</a><a href="#worklist">Worklist</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="btn" href="#pricing">Start free trial</a><a href="#top" id="acct">Sign in</a></div></nav>
+<div class="band"><div class="wrap">
+<nav><a class="logo" id="home" href="#top" role="button" aria-label="NanoView home" title="NanoView home"><i></i>NanoView <span>PACS</span></a>
+<div id="navlinks"><a href="#overview" id="ov" data-pg="overview">Overview</a><span class="dd" id="ddsup"><a href="#support" data-pg="support" id="nsup" aria-haspopup="menu" aria-expanded="false">Support</a><div class="ddm" id="ddm" role="menu" aria-label="Support menu"><a role="menuitem" href="#supstart" data-pg="sup-start">Getting started</a><a role="menuitem" href="#suptut" data-pg="sup-tut">Tutorials</a><a role="menuitem" href="#suphelp" data-pg="sup-help">Help center</a><a role="menuitem" href="#pricing" data-pg="products">Plans and membership</a><a role="menuitem" href="#supfaq" data-pg="sup-faq">FAQ</a><a role="menuitem" href="#supprivacy" data-pg="sup-privacy">Privacy and data FAQ</a><a role="menuitem" href="#supkb" data-pg="sup-kb">Knowledge base</a></div></span><span class="dd" id="ddres"><a href="#resources" data-pg="resources" id="nres" aria-haspopup="menu" aria-expanded="false">Resources</a><div class="ddm" role="menu" aria-label="Resources menu"><a role="menuitem" href="#restech" data-pg="res-tech">Technical sheet</a><a role="menuitem" href="#respacs" data-pg="res-pacs">PACS</a><a role="menuitem" href="#resris" data-pg="res-ris">RIS integration</a><a role="menuitem" href="#reslib" data-pg="res-lib">DICOM image library</a><a role="menuitem" href="#resplug" data-pg="res-plug">Plugins</a><a role="menuitem" href="#resdev" data-pg="res-dev">Plugin development</a><a role="menuitem" href="#resblog" data-pg="res-blog">Blog</a><span class="ddsep" role="separator"></span><a role="menuitem" href="#resdoc" data-pg="res-doc">Documentation</a><a role="menuitem" href="#resfmt" data-pg="res-fmt">Supported file types</a><a role="menuitem" href="#ressoup" data-pg="res-soup">Third-party software</a><a role="menuitem" href="#intended" data-pg="about">Intended use and status</a></div></span><span class="dd" id="ddprod"><a href="#features" data-pg="products" id="nprod" aria-haspopup="menu" aria-expanded="false">Products</a><div class="ddm ddw" role="menu" aria-label="Products menu"><a role="menuitem" href="#features" data-pg="products">All products and plans</a><span class="ddh">PACS suite</span><a role="menuitem" href="#prserver" data-pg="pr-server">Server PACS<small>On-premises server</small></a><a role="menuitem" href="#prcloud" data-pg="pr-cloud">Cloud PACS<small>Google Cloud DICOM store</small></a><a role="menuitem" href="#prhybrid" data-pg="pr-hybrid">Hybrid PACS<small>Local and cloud gateway</small></a><a role="menuitem" href="#prweb" data-pg="pr-web">Web viewer<small>Browser viewer</small></a><span class="ddh">AI products</span><a role="menuitem" href="#prus" data-pg="pr-us">Ultrasound assistant<small>AI for ultrasound</small></a><a role="menuitem" href="#prstt" data-pg="pr-stt">Speech-to-text assistant<small>Dictation</small></a><span class="ddh">RIS and workflow</span><a role="menuitem" href="#prris" data-pg="pr-ris">RIS<small>Orders, scheduling and billing</small></a><a role="menuitem" href="#prhims" data-pg="pr-hims">HIMS integration<small>Hospital HL7 order sync</small></a><span class="ddh">Teleradiology</span><a role="menuitem" href="#prtele" data-pg="pr-tele">Teleradiology PACS<small>Remote reporting</small></a><a role="menuitem" href="#prwallet" data-pg="pr-wallet">Billing and wallet<small>Client billing and balances</small></a></div></span><a href="#about" data-pg="about">About</a><span class="nsep" aria-hidden="true"></span><a href="#worklist" id="bk">Back to study database</a><a href="#top" id="acct">My account</a><a class="btn" href="#top" id="signup">Sign up</a><span id="pwrap"><button type="button" id="prof" hidden aria-haspopup="menu" aria-expanded="false" title="Profile"><span id="pav" aria-hidden="true"></span><span id="pnm"></span></button><div id="pmenu" role="menu" aria-label="Profile menu" hidden><div class="pmh" id="pmh"></div><button type="button" role="menuitem" id="pset">Profile settings</button><button type="button" role="menuitem" id="pout">Log out</button></div></span></div></nav>
 
-<header id="top">
-<h1>Cloud PACS and a DICOM viewer that opens in your browser</h1>
-<p class="lead">Store, view and share imaging studies from any device. No install, no plug-ins. Try the viewer below with a sample CT, or open a DICOM file from your computer.</p>
-</header>
+<header id="top" class="hero">
+<div class="hcopy">
+<p class="eyebrow">DICOM viewer and PACS for the browser</p>
+<h1>See every slice.<br>Install nothing.</h1>
+<p class="lead">NanoView PACS opens CT, MR and X-ray studies in a window that feels like a workstation: window presets, MPR, ROI measurements, colour tables, flip and rotate, and a study database with reports. Try it with a synthetic CT, or open DICOM files from your computer.</p>
+<p class="cta"><a class="btn" href="#viewer">Open the viewer</a><a class="btn ghost" href="#worklist">Study database</a></p>
+<ul class="chips" aria-label="Highlights"><li>Window presets</li><li>Axial, coronal, sagittal</li><li>ROI manager</li><li>Colour tables</li><li>JPEG 2000</li><li>Reports</li></ul>
+<p class="legal">Demonstration software. Not cleared and not for diagnostic use. Files stay in your browser.</p>
+</div>
+<figure class="hwin" aria-hidden="true"><div class="hw"><div class="hwt"><span class="dots"><i></i><i></i><i></i></span><span>NanoView Viewer</span></div>
+<div class="hwb"><div class="hwtools"><b class="on">WL/WW</b><b>Zoom</b><b>Pan</b><b>Length</b><b>Angle</b><b>Oval</b></div>
+<div class="hwm"><div class="hws"><canvas id="hs1" width="64" height="64"></canvas><canvas id="hs2" width="64" height="64"></canvas><canvas id="hs3" width="64" height="64"></canvas></div><canvas id="hc" width="560" height="420"></canvas></div></div></div>
+<figcaption>Synthetic phantom drawn in your browser. Not patient data.</figcaption></figure>
+</header></div></div>
+<div class="wrap">
 
 <main>
 <div class="osx viewer" id="viewer">
@@ -134,7 +237,7 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 <div class="grp"><label class="sel"><span>WL/WW preset</span><select id="pre" aria-label="Window level and width preset"><option value="" selected>Custom</option><option value="def">Default (from file)</option><option value="full">Full dynamic</option><option value="40,400">CT soft tissue</option><option value="50,350">CT mediastinum</option><option value="40,80">CT brain</option><option value="100,300">CT subdural</option><option value="40,40">CT stroke</option><option value="50,250">CT spine soft tissue</option><option value="-600,1500">CT lung</option><option value="400,1800">CT bone</option></select></label><label class="sel"><span>Colour table</span><select id="clut" aria-label="Colour table"><option value="gray" selected>Grayscale</option><option value="hot">Hot iron</option><option value="rain">Rainbow</option></select></label></div>
 <div class="grp" role="group" aria-label="Image"><button type="button" id="inv" aria-pressed="false" title="Invert grayscale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span>Invert</span></button><button type="button" id="play" aria-pressed="false" title="Play through slices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Cine</span></button><button type="button" id="fh" title="Flip horizontally"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 7L3 17h6zM15 7l6 10h-6z"/></svg><span>Flip H</span></button><button type="button" id="fv" title="Flip vertically"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M7 9h10l-5-6zM7 15h10l-5 6z"/></svg><span>Flip V</span></button><button type="button" id="rt" title="Rotate 90 degrees clockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg><span>Rotate</span></button><button type="button" id="rst" title="Reset window level, zoom, position, rotation and colour table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg><span>Reset</span></button></div>
 <div class="grp seg" role="group" aria-label="Plane"><button type="button" data-view="ax" aria-pressed="true">Axial</button><button type="button" data-view="cor" aria-pressed="false">Coronal</button><button type="button" data-view="sag" aria-pressed="false">Sagittal</button></div>
-<div class="grp"><button type="button" id="openbtn" title="Open DICOM files from your computer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Open</span></button><button type="button" id="fs" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button type="button" id="dc" title="Display check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span>Display</span></button><button type="button" id="ab" title="About this software"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></button><input id="file" type="file" multiple accept=".dcm,.dicom,application/dicom" hidden></div>
+<div class="grp"><button type="button" id="openbtn" title="Open DICOM files from your computer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Open</span></button><button type="button" id="fs" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><button type="button" id="dc" title="Display check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span>Display</span></button><button type="button" id="rp" title="Report for this study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><span>Report</span></button><button type="button" id="ab" title="About this software"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></button><input id="file" type="file" multiple accept=".dcm,.dicom,application/dicom" hidden></div>
 </div>
 <div class="work">
 <aside class="thumbs" id="thumbs" aria-label="Series"></aside>
@@ -160,9 +263,9 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 <button type="button" data-a="local" aria-pressed="false">Local files <b></b></button>
 </nav>
 <div class="dbtable"><table><thead><tr>
-<th scope="col" data-k="pn"><button type="button">Patient</button></th><th scope="col" data-k="mod"><button type="button">Modality</button></th><th scope="col" data-k="desc"><button type="button">Description</button></th><th scope="col" data-k="d" aria-sort="descending"><button type="button">Date</button></th><th scope="col" data-k="n"><button type="button">Images</button></th><th scope="col" data-k="status"><button type="button">Status</button></th>
+<th scope="col" data-k="pn"><button type="button">Patient</button></th><th scope="col" data-k="mod"><button type="button">Modality</button></th><th scope="col" data-k="desc"><button type="button">Description</button></th><th scope="col" data-k="d" aria-sort="descending"><button type="button">Date</button></th><th scope="col" data-k="n"><button type="button">Images</button></th><th scope="col" data-k="status"><button type="button">Status</button></th><th scope="col">Viewer</th><th scope="col">Clinical</th><th scope="col">Report</th>
 </tr></thead><tbody id="wl"></tbody></table></div>
-<aside class="prev" aria-label="Preview"><canvas id="pvc" width="178" height="178"></canvas><div id="pvt"></div><button type="button" class="btn" id="pvo">Open in viewer</button></aside>
+<aside class="prev" aria-label="Preview"><canvas id="pvc" width="178" height="178"></canvas><div id="pvt"></div><button type="button" class="btn" id="pvo">Open in viewer</button><button type="button" class="btn" id="pvr">Report</button></aside>
 </div></div></section>
 
 <section id="features"><h2>Built for radiology teams</h2>
@@ -171,7 +274,7 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 <div class="card"><h3>Cloud archive</h3><p>Receive studies from scanners over DICOM C-STORE and keep them encrypted, indexed and searchable.</p></div>
 <div class="card"><h3>Secure sharing</h3><p>Send a time-limited link to a referring doctor or patient. Revoke it at any time.</p></div>
 <div class="card"><h3>Teleradiology</h3><p>Route studies to reporting radiologists across sites and track turnaround time.</p></div>
-<div class="card"><h3>Reports and templates</h3><p>Dictate or type findings, attach key images and publish the report with the study.</p></div>
+<div class="card"><h3>Reports and templates</h3><p>Type findings and an impression for each study, then print or copy the report.</p></div>
 <div class="card"><h3>Audit and access control</h3><p>Role-based permissions and a full log of who viewed or exported each study.</p></div>
 </div></section>
 
@@ -184,6 +287,304 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
 <section id="intended"><h2>Intended use</h2>
 <div class="card"><h3>Proposed intended use statement (draft)</h3><p>NanoView PACS is intended for the display of DICOM images for diagnostic review by licensed practitioners. It is not intended for use with mammography images, and it is not intended for use on mobile devices.</p></div>
 <div class="card" style="margin-top:12px"><h3>Regulatory status</h3><p>This statement is a draft for a future submission. NanoView PACS has not been cleared by the FDA or any other regulator, and no 510(k) has been filed. Until it is cleared, this site is a demonstration and must not be used for clinical diagnosis or with patient data.</p></div></section>
+<section id="overview" aria-labelledby="ovh"><div class="ovhead"><p class="eyebrow">Overview</p><h2 id="ovh">Everything in one window, built for reading images</h2>
+<p class="lead">NanoView PACS puts a study database, a viewer, measurement tools and a report page in your browser. Here is what each part does.</p></div>
+
+<div class="ovrow"><div class="ovtext"><h3>Study database</h3><p>Every study in one list: patient, modality, description, date, images and status. Search as you type, sort any column and filter by album (Unread, In review, Reported, Local files). Select a study to see a preview, then open it in the viewer, write a clinical history or open its report from the same row.</p><ul><li>Search and sort</li><li>Albums with live counts</li><li>Viewer, Clinical and Report buttons on every row</li></ul></div>
+<figure class="ovfig" aria-hidden="true"><div class="hw"><div class="hwt"><span class="dots"><i></i><i></i><i></i></span><span>NanoView Database</span></div>
+<div class="ovdb"><div class="ovalb"><b class="on">All studies <i>5</i></b><b>Unread <i>2</i></b><b>In review <i>1</i></b><b>Reported <i>2</i></b></div>
+<table><thead><tr><th>Patient</th><th>Mod</th><th>Description</th><th>Status</th></tr></thead><tbody>
+<tr><td>DOE, JANE</td><td>CT</td><td>Chest without contrast</td><td><u>Unread</u></td></tr>
+<tr class="on"><td>SHARMA, ARUN</td><td>MR</td><td>Brain with contrast</td><td><u>In review</u></td></tr>
+<tr><td>KHAN, SANA</td><td>CR</td><td>Chest PA and lateral</td><td><u>Reported</u></td></tr>
+<tr><td>GUPTA, MEERA</td><td>CT</td><td>Head, trauma</td><td><u>Unread</u></td></tr></tbody></table></div></div><figcaption>Sample studies. Synthetic names, not real patients.</figcaption></figure></div>
+
+<div class="ovrow flip"><div class="ovtext"><h3>Viewer</h3><p>A workstation-style window with a tool strip, a series panel and corner overlays. Drag to change window level, move, zoom or scroll; use presets such as CT soft tissue, lung and bone; switch colour tables; play cine; flip, rotate and invert. A display check helps you judge your screen, though it cannot verify calibration.</p><ul><li>Window level and width presets</li><li>Colour tables, invert, flip and rotate</li><li>Cine, zoom, pan and slice scrolling</li></ul></div>
+<figure class="ovfig" aria-hidden="true"><div class="hw"><div class="hwt"><span class="dots"><i></i><i></i><i></i></span><span>NanoView Viewer</span></div><div class="hwtools"><b class="on">WL/WW</b><b>Zoom</b><b>Move</b><b>Scroll</b><b>Length</b><b>Angle</b><b>Oval</b></div><div class="hwm"><canvas id="oc1" width="560" height="360"></canvas></div></div><figcaption>Synthetic phantom drawn in your browser.</figcaption></figure></div>
+
+<div class="ovrow"><div class="ovtext"><h3>Measure and manage ROIs</h3><p>Measure lengths and angles, draw oval regions of interest and read pixel values. The ROI manager lists every measurement by slice, and you can clear them. Distances use the pixel spacing in the file and say so when it is missing.</p><ul><li>Length, angle, oval ROI and pixel probe</li><li>ROI manager listing every measurement</li><li>Millimetres when the file gives spacing</li></ul></div>
+<figure class="ovfig" aria-hidden="true"><div class="hw"><div class="hwt"><span class="dots"><i></i><i></i><i></i></span><span>ROI Manager</span></div><div class="ovroi"><div><b>Length</b><span>axial 20</span><em>64.2 mm</em></div><div><b>Oval ROI</b><span>axial 20</span><em>mean 38 HU</em></div><div><b>Angle</b><span>axial 21</span><em>47.5 deg</em></div><div><b>Length</b><span>coronal 128</span><em>31.0 mm</em></div></div></div><figcaption>Example measurements on the sample phantom.</figcaption></figure></div>
+
+<div class="ovrow flip"><div class="ovtext"><h3>Multiplanar reformat</h3><p>Stack slices into a volume and view it axial, coronal or sagittal. Reformats use the real slice positions from the file. Very uneven or sparse stacks can still give smeared coronal and sagittal views, so check the slice spacing before you trust a reformat.</p><ul><li>Axial, coronal and sagittal planes</li><li>Real slice positions from the file</li><li>Open several files at once to stack a series</li></ul></div>
+<figure class="ovfig" aria-hidden="true"><div class="ovmpr"><div><canvas id="oa" width="220" height="200"></canvas><span>Axial</span></div><div><canvas id="oco" width="220" height="200"></canvas><span>Coronal</span></div><div><canvas id="osa" width="220" height="200"></canvas><span>Sagittal</span></div></div><figcaption>Three planes of the synthetic phantom.</figcaption></figure></div>
+
+<div class="ovrow"><div class="ovtext"><h3>Reports</h3><p>Each study has a report page with findings, an impression and a status of Draft or Final. Choosing Final freezes that version so it cannot be edited; to change it you start an amended version. Copy, share or print the report. There is no login or signature on a report, and reports are kept in memory only.</p><ul><li>Findings and impression per study</li><li>Final reports are frozen, amendments are new versions</li><li>Print, copy or share</li></ul></div>
+<figure class="ovfig" aria-hidden="true"><div class="ovrep"><div class="ovrb">Draft report. Demonstration software: not cleared, not for diagnostic use.</div><div class="ovrbody"><h4>Findings</h4><p>Clear lungs. No focal consolidation.</p><h4>Impression</h4><p>No acute abnormality on this synthetic image.</p><span class="ovst">DRAFT</span></div></div><figcaption>Example text only.</figcaption></figure></div>
+
+<h3 class="ovh3">More in the box</h3>
+<div class="grid ovgrid">
+<div class="card"><h3>Many formats</h3><p>Uncompressed, RLE, JPEG, JPEG Lossless and JPEG 2000 DICOM. Lossy files carry an on-screen flag.</p></div>
+<div class="card"><h3>Stays in your browser</h3><p>Files are opened locally and are not uploaded. Nothing is stored when you close the page.</p></div>
+<div class="card"><h3>Keyboard and mouse</h3><p>Arrow keys, Home, End and space; wheel to scroll; Ctrl plus wheel to zoom; right-drag for window level.</p></div>
+<div class="card"><h3>Clear limits</h3><p>Warnings appear for lossy files, DICOM features that are not applied, and files with no pixel spacing.</p></div>
+</div>
+<div class="card ovnot"><h3>What it does not do</h3><p>No DICOM networking (query, retrieve or send), no 3D volume rendering or image fusion, no colour images, no JPEG-LS, no presentation states. It is demonstration software that is not cleared by any regulator and not for diagnostic use. It is not intended for mammography or for mobile devices.</p></div>
+<p class="cta ovcta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#worklist" data-leave>Study database</a></p>
+</section>
+<section id="account" class="pagesec"><div class="authcard"><h2>My account</h2><p class="hint">Demo only. Nothing is sent or stored.</p><p><input id="em" type="email" placeholder="you@hospital.org" aria-label="Email" autocomplete="off"></p><p><input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="off"></p><p><button class="btn" id="go" type="button">Login</button></p><p class="hint">No account? <a href="#signuppage" id="tosu">Sign up</a></p></div></section>
+<section id="signuppage" class="pagesec"><div class="authcard"><h2>Sign up</h2><p class="hint">Demo only. No account is created and nothing is sent or stored. You are simply taken to the study database.</p><p><input id="sn" type="text" placeholder="Full name" aria-label="Full name" maxlength="60" autocomplete="off"></p><p><input id="se" type="email" placeholder="you@hospital.org" aria-label="Email" autocomplete="off"></p><p><input id="sp" type="password" placeholder="Choose a password" aria-label="Password" autocomplete="off"></p><p><button class="btn" id="sgo" type="button">Create account</button></p><p class="hint" id="serr" role="alert"></p><p class="hint">Already have an account? <a href="#account" id="tolg">Login</a></p></div></section>
+<section id="supstart" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / Getting started</p><h2>Getting started</h2>
+<p class="lead">From opening the page to a first report in a few minutes.</p>
+<ol class="steps">
+<li><h3>Open the viewer</h3><p>A synthetic CT chest opens on the front page. <a href="#viewer" data-leave>Go to the viewer</a>.</p></li>
+<li><h3>Move through the images</h3><p>Scroll the mouse wheel, or click the image and use the arrow keys, Home and End. Press space to play cine.</p></li>
+<li><h3>Change the look</h3><p>Right-drag to change window level and width, or pick a WL/WW preset such as CT lung. Invert and colour tables are in the toolbar.</p></li>
+<li><h3>Measure</h3><p>Choose Length, Angle or Oval, then click and drag on the image. Every measurement is listed in the ROI manager.</p></li>
+<li><h3>Open your own files</h3><p>Press Open, or choose several files at once to stack them as one series. Files stay in your browser.</p></li>
+<li><h3>Write a report</h3><p>In the study database press Report on the study's row, type the findings and impression, then print or copy it.</p></li>
+</ol>
+<p class="note2">NanoView PACS is demonstration software. It is not cleared and not for diagnostic use.</p>
+<p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#suptut" data-pg="sup-tut">Tutorials</a></p></section>
+
+<section id="suptut" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / Tutorials</p><h2>Tutorials</h2>
+<p class="lead">Short written walk-throughs. Open one to see its steps.</p>
+<div class="acc">
+<details open><summary>Change window level and width</summary><ol><li>Make sure the WL/WW tool is selected. It is the default.</li><li>Drag on the image. Moving sideways changes the width and moving up or down changes the level.</li><li>Right-drag does the same with any tool selected.</li><li>Or choose a preset from the WL/WW preset list, such as CT soft tissue, CT lung or CT bone.</li><li>Choose Default (from file) to go back to the values stored in the file, or press Reset.</li></ol></details>
+<details><summary>Measure a distance</summary><ol><li>Choose Length in the toolbar.</li><li>Click and drag from one point to the other.</li><li>The reading appears beside the line, in millimetres when the file gives pixel spacing.</li><li>If the file has no pixel spacing, length and area measurements are disabled and the viewer says so.</li></ol></details>
+<details><summary>Measure an angle</summary><ol><li>Choose Angle.</li><li>Click three points: one end, the corner, then the other end.</li><li>The angle in degrees is shown at the corner and added to the ROI manager.</li></ol></details>
+<details><summary>Draw an oval region of interest</summary><ol><li>Choose Oval and drag out the region.</li><li>The viewer shows the mean, the standard deviation and the area.</li><li>Choose Pixel to read the value under the cursor instead.</li></ol></details>
+<details><summary>View coronal and sagittal planes</summary><ol><li>Open a series of several slices, or use the 40-slice sample.</li><li>Choose Coronal or Sagittal beside the Axial button.</li><li>Scroll to move through the new plane.</li><li>If the slices are far apart or uneven, the reformat can look smeared. This is expected.</li></ol></details>
+<details><summary>Flip, rotate and invert</summary><ol><li>Flip H and Flip V mirror the image.</li><li>Rotate turns it 90 degrees clockwise each time.</li><li>Invert swaps black and white.</li><li>Reset puts window level, zoom, position, rotation and colour table back.</li></ol></details>
+<details><summary>Write and finish a report</summary><ol><li>In the study database press Report on the row.</li><li>Type the findings and the impression.</li><li>Choose Final in Status to freeze the report. A frozen report cannot be edited.</li><li>To change it, start an amended version, which is a new draft.</li><li>Press Print, Copy text or Share. Reports are kept in memory only, so keep a copy before you reload.</li></ol></details>
+</div></section>
+
+<section id="suphelp" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / Help center</p><h2>Help center</h2>
+<p class="lead">Pick a topic. Each one points to the tutorial, FAQ or knowledge base entry that covers it.</p>
+<div class="grid">
+<div class="card"><h3>Opening files</h3><p>Which files work and why one may be refused.</p><p class="lk"><a href="#supkb" data-pg="sup-kb">Supported file types</a> · <a href="#supfaq" data-pg="sup-faq">FAQ</a></p></div>
+<div class="card"><h3>Viewing</h3><p>Window level, presets, colour tables, cine and planes.</p><p class="lk"><a href="#suptut" data-pg="sup-tut">Tutorials</a></p></div>
+<div class="card"><h3>Measuring</h3><p>Length, angle, oval ROI and the ROI manager.</p><p class="lk"><a href="#suptut" data-pg="sup-tut">Tutorials</a> · <a href="#supkb" data-pg="sup-kb">Pixel spacing</a></p></div>
+<div class="card"><h3>Reports</h3><p>Draft and Final, amendments, printing and copying.</p><p class="lk"><a href="#suptut" data-pg="sup-tut">Write a report</a> · <a href="#supfaq" data-pg="sup-faq">FAQ</a></p></div>
+<div class="card"><h3>Display</h3><p>Checking your screen and how images are shown.</p><p class="lk"><a href="#supkb" data-pg="sup-kb">Display calibration</a></p></div>
+<div class="card"><h3>Privacy</h3><p>What stays in your browser and what is lost on reload.</p><p class="lk"><a href="#supprivacy" data-pg="sup-privacy">Privacy and data FAQ</a></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Still stuck?</h3><p>This is a demonstration site, so there is no support desk, phone line or email address. Contact details will be listed here if NanoView PACS becomes a real service.</p></div></section>
+
+<section id="supfaq" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / FAQ</p><h2>Frequently asked questions</h2>
+<div class="acc">
+<details open><summary>Can I use NanoView PACS for diagnosis?</summary><p>No. It is demonstration software that has not been cleared by the FDA or any other regulator. The draft intended use excludes mammography and mobile devices.</p></details>
+<details><summary>Are my files uploaded anywhere?</summary><p>No. Files you open from your computer are opened in your browser and are not sent to a server. The Cloud PACS page is different: it contacts the DICOM store address you enter, using your token.</p></details>
+<details><summary>Which files can I open?</summary><p>Single-channel DICOM files that are uncompressed, RLE, JPEG, JPEG Lossless or JPEG 2000. See the knowledge base for the details.</p></details>
+<details><summary>Why will my file not open?</summary><p>The viewer names the reason. Common ones are JPEG-LS compression, colour images, a damaged or truncated file, or a file that is not DICOM.</p></details>
+<details><summary>Why does the coronal view look smeared?</summary><p>Reformats are built from the slices you open. If they are far apart or uneven, for example a sparse sample from a larger scan, the space between them is filled by interpolation. Open the full series for a faithful reformat.</p></details>
+<details><summary>Why can I not measure lengths?</summary><p>The file has no pixel spacing, so length and area measurements are disabled. The viewer says so when it opens the file.</p></details>
+<details><summary>Where do my reports go?</summary><p>Reports are kept in memory in the page. They are lost when you reload or close it, so print or copy a report before you leave.</p></details>
+<details><summary>What does Final mean on a report?</summary><p>Choosing Final freezes that version so it cannot be edited. To change it you start an amended version. There is no login or signature, so a frozen report is not an issued clinical report.</p></details>
+<details><summary>Does the login protect anything?</summary><p>No. Login and Sign up are demonstrations. Any email and password are accepted and nothing is stored.</p></details>
+<details><summary>Does it work on a phone or tablet?</summary><p>It is not intended for mobile devices. The page shows a notice on small screens.</p></details>
+<details><summary>The Print button does nothing. Why?</summary><p>Some embedded pages block printing. Open the page on its own address, or use Copy text and print from another program.</p></details>
+</div></section>
+
+<section id="supprivacy" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / Privacy and data FAQ</p><h2>Privacy and data FAQ</h2>
+<p class="lead">NanoView PACS has no cloud storage. These answers explain what stays on your computer.</p>
+<div class="acc">
+<details open><summary>Where are my images and reports kept?</summary><p>Images stay in your browser while the page is open. Reports and clinical history are held in memory and disappear when you reload or close the page.</p></details>
+<details><summary>Does the page send study data to a server?</summary><p>No study data is sent unless you use the Cloud PACS page, which downloads from the store you name. The page loads its font from a font service when you are online, which is a normal web request that contains no study data.</p></details>
+<details><summary>Can I open real patient studies?</summary><p>Only if you are allowed to. This software is not cleared for clinical use. Do not open identifiable studies on a shared or public computer, and close the page when you are done.</p></details>
+<details><summary>What leaves the page when I copy, share or print a report?</summary><p>The report text, including the patient name and study details shown on it. Check who receives it first.</p></details>
+<details><summary>Is the login secure?</summary><p>There is no real login. It only changes what the page shows, and anyone can use it.</p></details>
+<details><summary>Is anything stored in cookies or local storage?</summary><p>The page does not write study data, reports or login details to browser storage.</p></details>
+</div></section>
+
+<section id="supkb" class="pagesec"><p class="crumb"><a href="#support" data-pg="support">Support</a> / Knowledge base</p><h2>Knowledge base</h2>
+<p class="lead">Reference articles. Search by word.</p>
+<p><input id="kbq" type="search" class="kbq" placeholder="Search the knowledge base" aria-label="Search the knowledge base"></p><p class="hint" id="kbn" aria-live="polite"></p>
+<div class="acc" id="kbl">
+<details><summary>Supported file types</summary><p>Single-channel DICOM in these transfer syntaxes: Implicit and Explicit VR Little Endian, RLE Lossless, JPEG baseline (8-bit), JPEG extended (8-bit only), JPEG Lossless, and JPEG 2000. Not supported: JPEG-LS, 12-bit lossy JPEG, JPEG 2000 Part 2, colour images, presentation states and DICOM networking.</p></details>
+<details><summary>Lossy compression flag</summary><p>JPEG baseline, JPEG extended and lossy JPEG 2000 files lose some detail when they are made. The viewer shows the flag "LOSSY COMPRESSION: fine detail may differ from the original" for them.</p></details>
+<details><summary>Pixel spacing and measurements</summary><p>Lengths and areas need the pixel spacing stored in the file. Without it these measurements are disabled. Spacing in a file can describe the detector and not the patient, so treat measurements as indicative.</p></details>
+<details><summary>Slice order, spacing and reformats</summary><p>Slices are ordered by their position in the file where it is given. Coronal and sagittal views use the real slice positions. Gaps and uneven spacing cannot be recovered and show as smearing.</p></details>
+<details><summary>Display calibration</summary><p>Use Display in the viewer toolbar to see a black-to-white ramp and two low-contrast squares. The page cannot verify calibration. An orange flag stays on until you confirm the check.</p></details>
+<details><summary>Window level, width and presets</summary><p>Level is the centre of the grey scale and width is how much of the range is shown. Presets include CT soft tissue, mediastinum, brain, subdural, stroke, spine soft tissue, lung and bone.</p></details>
+<details><summary>Colour tables</summary><p>Colour tables map grey values to colours, for example Hot iron and Rainbow. They change only how the image is shown and not the data. Reset returns to Grayscale.</p></details>
+<details><summary>Keyboard and mouse shortcuts</summary><p>Left-drag uses the selected tool. Right-drag changes window level. Middle-drag moves the image. The wheel scrolls slices and Ctrl plus the wheel zooms. After clicking the image: arrow keys scroll, Home and End jump to the first and last slice, and space plays or stops cine.</p></details>
+<details><summary>Glossary</summary><p><b>DICOM</b>: the standard file format for medical images. <b>PACS</b>: a system that stores and shows imaging studies. <b>WL/WW</b>: window level and window width. <b>ROI</b>: region of interest. <b>MPR</b>: multiplanar reformat, showing other planes from a stack of slices. <b>HU</b>: Hounsfield units, the CT scale.</p></details>
+</div></section>
+<section id="prserver" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Server PACS</p><h2>Server PACS</h2><p class="lead">NanoView PACS has no server. It cannot receive studies from scanners, store them, or keep them after the page is closed.</p><p><span class="pst na">Not available</span></p><div class="card"><h3>What there is instead</h3><ul class="plain"><li>Opens DICOM files from your computer in the browser.</li><li>Builds its study list from those files and a synthetic sample.</li><li>Nothing is uploaded.</li></ul></div><div class="card" style="margin-top:16px"><h3>Good to know</h3><p>A real on-premises PACS needs a server, storage, backups, access control and an audit trail. None of these exist here.</p></div><p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#features" data-pg="products">All products</a></p></section>
+<section id="prcloud" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Cloud PACS</p><h2>Cloud PACS</h2>
+<p class="lead">Connect to a DICOM store in the Google Cloud Healthcare API, list its studies and open a series in the viewer.</p>
+<p><span class="pst ok">Demonstration</span> <span class="pst na">Not cleared, not for diagnostic use</span></p>
+<div class="card"><h3>Connect</h3><form class="fgrid" onsubmit="return false" autocomplete="off">
+<label style="flex:1 1 380px">DICOMweb address<input id="c_u" class="fi" style="width:100%" spellcheck="false" placeholder="https://healthcare.googleapis.com/v1/projects/PROJECT/locations/REGION/datasets/DATASET/dicomStores/STORE/dicomWeb"></label>
+<label style="flex:1 1 260px">Access token<input id="c_t" class="fi" style="width:100%" type="password" spellcheck="false" autocomplete="off" placeholder="Paste a short-lived access token"></label>
+<button class="btn" id="c_go" type="button">Connect and list studies</button><button class="btn ghost" id="c_x" type="button">Disconnect</button></form>
+<p class="hint" id="c_m" role="status" aria-live="polite"></p></div>
+<div class="card" style="margin-top:16px"><h3>Studies</h3><div class="tw"><table class="dt" id="c_tb"><thead><tr><th>Patient</th><th>ID</th><th>Date</th><th>Modality</th><th>Description</th><th>Images</th><th>Action</th></tr></thead><tbody></tbody></table></div><p class="hint" id="c_none">Not connected.</p></div>
+<div class="card" style="margin-top:16px" id="c_sc" hidden><h3>Series</h3><div class="tw"><table class="dt" id="c_st"><thead><tr><th>No.</th><th>Modality</th><th>Description</th><th>Images</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card" style="margin-top:16px"><h3>How to connect</h3><ol class="plain"><li>In Google Cloud, create a Healthcare API dataset and a DICOM store. The address above is the store's DICOMweb path.</li><li>Give the account you will use a read-only role, such as Healthcare DICOM Viewer, on that store.</li><li>In a terminal, run <code>gcloud auth print-access-token</code> and paste the result above. It stops working after about an hour.</li><li>Press Connect. Studies are listed with a QIDO-RS query, and a series is retrieved with WADO-RS and opened in the viewer.</li></ol>
+<p class="note2">The token is held in this page's memory only. It is not saved, and it is cleared when you press Disconnect or reload. Anyone who has the token can use your access until it expires, so use it only on a page you trust and a computer you control. The server must allow requests from this page (CORS), and an embedded frame may block network requests, in which case open the page on its own address. Before you use real patient data, you need the right agreements with Google, access controls and audit logging, and approval from your organisation. This connector is untested against a live Google store.</p></div></section>
+<section id="prhybrid" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Hybrid PACS</p><h2>Hybrid PACS</h2><p class="lead">There is no gateway between a local site and a cloud, because there is neither a local server nor a cloud service.</p><p><span class="pst na">Not available</span></p><div class="card"><h3>What there is instead</h3><ul class="plain"><li>The page runs entirely in the browser.</li><li>It does not send or receive DICOM over a network.</li></ul></div><div class="card" style="margin-top:16px"><h3>Good to know</h3><p>DICOM networking (C-STORE, C-FIND, C-MOVE) is not supported. Read-only DICOMweb is available only on the Cloud PACS page.</p></div><p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#features" data-pg="products">All products</a></p></section>
+<section id="prweb" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Web viewer</p><h2>Web viewer</h2><p class="lead">This is the product you are looking at: a DICOM viewer that runs in the browser with nothing to install.</p><p><span class="pst ok">Available as a demonstration</span></p><div class="card"><h3>What it does here</h3><ul class="plain"><li>Window level and width, CT presets, colour tables, zoom, pan, cine.</li><li>Flip, rotate, invert, axial, coronal and sagittal views.</li><li>Length, angle, oval ROI and pixel value, with an ROI manager.</li><li>JPEG, JPEG Lossless and JPEG 2000 decoding.</li><li>Reports with Draft and Final status.</li></ul></div><div class="card" style="margin-top:16px"><h3>Good to know</h3><p>It is not cleared by the FDA or any regulator and is not for diagnostic use. There is no image editor: it does not change pixel data.</p></div><p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#features" data-pg="products">All products</a></p></section>
+<section id="prus" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Ultrasound assistant</p><h2>Ultrasound assistant</h2><p class="lead">NanoView PACS contains no artificial intelligence. It does not read, label or interpret ultrasound or any other images.</p><p><span class="pst na">Not available</span></p><div class="card"><h3>What there is instead</h3><ul class="plain"><li>It can open single-channel ultrasound DICOM files.</li><li>It cannot open colour ultrasound files or photos of a screen.</li></ul></div><div class="card" style="margin-top:16px"><h3>Good to know</h3><p>Any AI that suggests findings would be a separate product with its own validation and regulatory review.</p></div><p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#features" data-pg="products">All products</a></p></section>
+<section id="prstt" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Speech-to-text assistant</p><h2>Speech-to-text assistant</h2><p class="lead">Dictate text with the speech recognition built into your browser, then copy it.</p><p><span class="pst ok">Demonstration</span> <span class="pst na">Kept in memory only</span></p><div class="card"><h3>Dictation</h3><div class="fgrid"><label>Language<select id="s_l" class="fi"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></label><button class="btn" id="s_go" type="button">Start dictation</button><button class="btn ghost" id="s_cp" type="button">Copy dictation</button><button class="btn ghost" id="s_cl" type="button">Clear</button></div>
+<textarea id="s_t" class="fi" rows="9" style="width:100%;margin-top:12px" aria-label="Dictated text" placeholder="Dictated text appears here. You can also type and edit."></textarea><p class="hint" id="s_m" role="status" aria-live="polite"></p></div>
+<p class="note2">Recognition is done by your browser, which usually sends the audio to its vendor's speech service. Do not dictate real patient details. Check every word, because recognition makes mistakes. This is not medical-grade dictation.</p></section>
+<section id="prris" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / RIS</p><h2>RIS</h2><p class="lead">Orders, scheduling and invoices for one browser session.</p><p><span class="pst ok">Demonstration</span> <span class="pst na">Kept in memory only</span></p><div class="card"><h3>New order</h3><form id="rf" class="fgrid" onsubmit="return false">
+<label>Patient name<input id="r_n" class="fi" autocomplete="off" placeholder="Fictional name"></label>
+<label>Patient ID<input id="r_i" class="fi" autocomplete="off" placeholder="Fictional ID"></label>
+<label>Modality<select id="r_m" class="fi"><option>CT</option><option>MR</option><option>XR</option><option>US</option></select></label>
+<label>Description<input id="r_d" class="fi" autocomplete="off" placeholder="e.g. Chest"></label>
+<label>Date and time<input id="r_t" type="datetime-local" class="fi"></label>
+<button class="btn" id="r_add" type="button">Add order</button></form><p class="hint" id="r_e" role="alert"></p></div>
+<div class="card" style="margin-top:16px"><h3>Orders</h3><div class="tw"><table class="dt" id="r_tb"><thead><tr><th>Patient</th><th>Modality</th><th>Description</th><th>When</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div><p class="hint" id="r_none">No orders yet.</p></div>
+<div class="card" style="margin-top:16px"><h3>Invoices</h3><p class="hint">Demonstration tariff: CT 120, MR 200, XR 40, US 60 (fictional units).</p><div class="tw"><table class="dt" id="v_tb"><thead><tr><th>No.</th><th>Patient</th><th>Item</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div><p class="hint" id="v_none">No invoices yet.</p></div><p class="note2">Use fictional names and IDs only. Nothing here is stored, sent or checked, and it is lost when you reload the page. It is not cleared and not for clinical use.</p></section>
+<section id="prhims" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / HIMS integration</p><h2>HIMS integration</h2><p class="lead">There is no connection to a hospital information system and no HL7 or order syncing.</p><p><span class="pst na">Not available</span></p><div class="card"><h3>What there is instead</h3><ul class="plain"><li>No orders are received.</li><li>No results are sent anywhere.</li></ul></div><div class="card" style="margin-top:16px"><h3>Good to know</h3><p>Integration would need a server component, secure sign-in, an audit trail and tested interfaces.</p></div><p class="cta"><a class="btn" href="#viewer" data-leave>Open the viewer</a><a class="btn ghost" href="#features" data-pg="products">All products</a></p></section>
+<section id="prtele" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Teleradiology PACS</p><h2>Teleradiology PACS</h2><p class="lead">A reading worklist: assign cases to readers and track them to reported.</p><p><span class="pst ok">Demonstration</span> <span class="pst na">Kept in memory only</span></p><div class="card"><h3>Readers</h3><form class="fgrid" onsubmit="return false"><label>Reader name<input id="t_rn" class="fi" autocomplete="off" placeholder="Fictional name"></label><button class="btn" id="t_radd" type="button">Add reader</button></form><p class="hint" id="t_rl">No readers yet.</p></div>
+<div class="card" style="margin-top:16px"><h3>New case</h3><form class="fgrid" onsubmit="return false"><label>Case label<input id="t_l" class="fi" autocomplete="off" placeholder="Fictional patient or case"></label><label>Modality<select id="t_m" class="fi"><option>CT</option><option>MR</option><option>XR</option><option>US</option></select></label><label>Description<input id="t_d" class="fi" autocomplete="off"></label><label>Priority<select id="t_p" class="fi"><option>Routine</option><option>Urgent</option></select></label><button class="btn" id="t_add" type="button">Add case</button></form><p class="hint" id="t_e" role="alert"></p></div>
+<div class="card" style="margin-top:16px"><h3>Worklist</h3><label class="flt">Show<select id="t_f" class="fi"><option value="">All cases</option><option value="Unassigned">Unassigned</option><option value="Assigned">Assigned</option><option value="Reported">Reported</option></select></label><div class="tw"><table class="dt" id="t_tb"><thead><tr><th>Case</th><th>Modality</th><th>Description</th><th>Priority</th><th>Reader</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div><p class="hint" id="t_none">No cases yet.</p></div>
+<p class="note2">This list lives in your browser only. Nothing is shared with other people, and cases from the RIS orders table can be sent here.</p><p class="note2">Use fictional names and IDs only. Nothing here is stored, sent or checked, and it is lost when you reload the page. It is not cleared and not for clinical use.</p></section>
+<section id="prwallet" class="pagesec"><p class="crumb"><a href="#features" data-pg="products">Products</a> / Billing and wallet</p><h2>Billing and wallet</h2><p class="lead">A demonstration balance that pays the invoices raised in the RIS.</p><p><span class="pst ok">Demonstration</span> <span class="pst na">Kept in memory only</span></p><div class="card"><h3>Balance</h3><p class="bal" id="w_b">0</p><form class="fgrid" onsubmit="return false"><label>Add credit<input id="w_a" type="number" min="1" max="100000" step="1" class="fi" placeholder="Amount"></label><button class="btn" id="w_add" type="button">Add demo credit</button></form><p class="hint" id="w_e" role="alert"></p></div>
+<div class="card" style="margin-top:16px"><h3>Transactions</h3><div class="tw"><table class="dt" id="w_tb"><thead><tr><th>Time</th><th>Description</th><th>Amount</th><th>Balance</th></tr></thead><tbody></tbody></table></div><p class="hint" id="w_none">No transactions yet.</p></div>
+<p class="note2">No real payment is taken. Do not enter card or bank details anywhere on this page. Credit is fictional.</p><p class="note2">Use fictional names and IDs only. Nothing here is stored, sent or checked, and it is lost when you reload the page. It is not cleared and not for clinical use.</p></section>
+<section id="resources" class="pagesec"><h2>Resources</h2>
+<p class="lead">Where to find things in this demonstration.</p>
+<div class="grid suplinks"><a class="card" href="#restech" data-pg="res-tech"><h3>Technical sheet</h3><p>Specifications in one table.</p></a><a class="card" href="#respacs" data-pg="res-pacs"><h3>PACS</h3><p>What NanoView covers.</p></a><a class="card" href="#resris" data-pg="res-ris"><h3>RIS integration</h3><p>Current state.</p></a><a class="card" href="#reslib" data-pg="res-lib"><h3>DICOM image library</h3><p>Samples and your own files.</p></a><a class="card" href="#resplug" data-pg="res-plug"><h3>Plugins</h3><p>What is built in.</p></a><a class="card" href="#resdev" data-pg="res-dev"><h3>Plugin development</h3><p>No interface yet.</p></a><a class="card" href="#resblog" data-pg="res-blog"><h3>Blog</h3><p>What has been added.</p></a><a class="card" href="#resdoc" data-pg="res-doc"><h3>Documentation</h3><p>What every control does.</p></a><a class="card" href="#ressample" data-pg="res-sample"><h3>Sample studies</h3><p>What the demo data is.</p></a><a class="card" href="#resfmt" data-pg="res-fmt"><h3>Supported file types</h3><p>Which DICOM files open.</p></a><a class="card" href="#ressoup" data-pg="res-soup"><h3>Third-party software</h3><p>Bundled decoders and licences.</p></a></div>
+<div class="grid">
+<div class="card"><h3>Viewer</h3><p>Open the sample CT or your own DICOM files. <a href="#viewer" data-leave>Go to the viewer</a>.</p></div>
+<div class="card"><h3>Study database</h3><p>Search studies, open them, write findings and a report. <a href="#worklist" data-leave>Go to the study database</a>.</p></div>
+<div class="card"><h3>Supported file types</h3><p>Uncompressed, RLE, JPEG, JPEG Lossless and JPEG 2000 DICOM, single channel. Not supported: JPEG-LS, colour images, presentation states and DICOM networking.</p></div>
+<div class="card"><h3>Intended use and status</h3><p>The draft intended use statement and the regulatory status are shown above. <a href="#about" data-pg="about">Read them</a>.</p></div>
+</div></section>
+<section id="restech" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Technical sheet</p><h2>Technical sheet</h2>
+<p class="lead">What NanoView PACS is and what it does, in one table.</p>
+<table class="reft"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Product</td><td>NanoView PACS, a browser-based DICOM viewer with a study list. Demonstration software.</td></tr>
+<tr><td>Delivery</td><td>One web page. Nothing to install. No server component.</td></tr>
+<tr><td>Image source</td><td>DICOM files opened from your computer, or the built-in synthetic samples. Files stay in your browser.</td></tr>
+<tr><td>Transfer syntaxes</td><td>Implicit and Explicit VR Little Endian, RLE Lossless, JPEG baseline and extended (8-bit), JPEG Lossless, JPEG 2000.</td></tr>
+<tr><td>Not supported</td><td>JPEG-LS, 12-bit lossy JPEG, colour images, presentation states, DICOM networking (C-STORE, C-FIND, C-MOVE). Read-only DICOMweb (QIDO-RS, WADO-RS) works through the Cloud PACS page and has been tested only against a local test server.</td></tr>
+<tr><td>Viewing</td><td>Window level and width with presets, invert, colour tables, zoom, move, cine, flip and rotate, axial, coronal and sagittal planes.</td></tr>
+<tr><td>Measurements</td><td>Length, angle, oval ROI (mean, SD, area) and pixel value, with an ROI manager. Length and area need pixel spacing in the file.</td></tr>
+<tr><td>Study database</td><td>Search and sort, with Viewer, Clinical history and Report buttons on each row.</td></tr>
+<tr><td>Reports</td><td>Findings and impression, Draft or Final, Copy, Share and Print. Kept in memory only, so lost on reload.</td></tr>
+<tr><td>Bundled decoders</td><td>jpeg-lossless-decoder-js 2.1.2, jpeg-js 0.4.4, @cornerstonejs/codec-openjpeg 1.3.6. See Third-party software.</td></tr>
+<tr><td>Intended use (draft)</td><td>Display for review by licensed practitioners. Excludes mammography and mobile devices.</td></tr>
+<tr><td>Regulatory status</td><td>Not cleared, not approved, not for diagnostic use. No CE mark, FDA clearance or similar.</td></tr>
+<tr><td>Login</td><td>Demonstration only. Any email and password are accepted.</td></tr>
+</tbody></table></section>
+
+<section id="respacs" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / PACS</p><h2>PACS</h2>
+<p class="lead">A PACS stores, moves and shows medical images. NanoView covers the showing part.</p>
+<div class="grid">
+<div class="card"><h3>What NanoView does</h3><p>It opens DICOM files in the browser, shows them in a viewer with the usual tools, and keeps a study list so you can open a study, add clinical history and write a report.</p></div>
+<div class="card"><h3>What it does not do</h3><p>It has no image archive and no server. It cannot receive images from a scanner or send them to another system, and it does not keep studies between visits.</p></div>
+<div class="card"><h3>Where the images are</h3><p>On your computer. You open files yourself, and they stay in the browser until you close or reload the page.</p></div>
+<div class="card"><h3>Where to try it</h3><p><a href="#viewer" data-leave>Open the viewer</a> or <a href="#worklist" data-leave>go to the study database</a>.</p></div>
+</div>
+<p class="note2">Intended use is a draft and excludes mammography and mobile devices. Not cleared, not for diagnostic use.</p></section>
+
+<section id="resris" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / RIS integration</p><h2>RIS integration</h2>
+<p class="lead">NanoView PACS is not connected to a radiology information system.</p>
+<div class="grid">
+<div class="card"><h3>Current state</h3><p>There is no RIS link, no HL7 or FHIR interface, and no worklist feed. The study list holds made-up patients so you can try the screens.</p></div>
+<div class="card"><h3>Reports</h3><p>Reports stay in the page and are not sent anywhere. You can copy, share or print the text and put it into another system yourself.</p></div>
+<div class="card"><h3>What a real link would need</h3><p>Orders and patient details coming in, report status going back, and agreed identifiers. It would also need a server, access control, an audit trail and a risk review, none of which exist here.</p></div>
+<div class="card"><h3>Planning one?</h3><p>Nothing is promised. If you want to discuss it, the About page explains the current status.</p></div>
+</div></section>
+
+<section id="reslib" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / DICOM image library</p><h2>DICOM image library</h2>
+<p class="lead">NanoView does not host a library of real images.</p>
+<div class="grid">
+<div class="card"><h3>Built-in samples</h3><p>A synthetic CT stack drawn by the page, and a list of made-up patients. They are not scans of real people. <a href="#ressample" data-pg="res-sample">Sample studies</a>.</p></div>
+<div class="card"><h3>Your own files</h3><p>Use Open in the viewer and pick one or many .dcm files. Several files are stacked as one series.</p></div>
+<div class="card"><h3>Finding test images</h3><p>Use image sets that their owners have released as de-identified and open for reuse, and check the licence. Do not use images that show a patient name, ID or hospital.</p></div>
+<div class="card"><h3>Before you open a file</h3><p>Check it is a supported type in the <a href="#resfmt" data-pg="res-fmt">file types list</a>. Colour, JPEG-LS and presentation-state files will not open.</p></div>
+</div></section>
+
+<section id="resplug" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Plugins</p><h2>Plugins</h2>
+<p class="lead">NanoView PACS has no plugins.</p>
+<div class="grid">
+<div class="card"><h3>What is built in</h3><p>Every tool is part of the page: measurements, presets, colour tables, planes, flip and rotate, and the report. There is nothing to install or turn on.</p></div>
+<div class="card"><h3>Why none</h3><p>Loading outside code into a viewer that shows medical images would need controls that this demonstration does not have.</p></div>
+<div class="card"><h3>Looking for a feature?</h3><p>See the <a href="#restech" data-pg="res-tech">Technical sheet</a> for what the viewer does today.</p></div>
+</div></section>
+
+<section id="resdev" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Plugin development</p><h2>Plugin development</h2>
+<p class="lead">There is no plugin interface to build against.</p>
+<div class="grid">
+<div class="card"><h3>No API</h3><p>The page offers no extension points, no scripting interface and no SDK, and there is no developer documentation to publish.</p></div>
+<div class="card"><h3>Open parts</h3><p>The decoders are open-source libraries listed under <a href="#ressoup" data-pg="res-soup">Third-party software</a>, with their licences.</p></div>
+<div class="card"><h3>If this changes</h3><p>A plugin interface, if added, would be described here along with how plugins are checked.</p></div>
+</div></section>
+
+<section id="resblog" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Blog</p><h2>Blog</h2>
+<p class="lead">No posts yet.</p>
+<div class="card"><h3>What has been added so far</h3><p>This list has no dates and is not a release history.</p>
+<ul class="bl"><li>Study database with Viewer, Clinical history and Report buttons.</li><li>Reports with Draft and Final status, copy, share and print.</li><li>JPEG, JPEG Lossless and JPEG 2000 decoding.</li><li>Coronal and sagittal planes, flip and rotate, colour tables and window presets.</li><li>Login and sign-up demonstration screens, profile menu and help pages.</li></ul></div></section>
+
+<section id="resdoc" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Documentation</p><h2>Documentation</h2>
+<p class="lead">What each part of the viewer does.</p>
+<h3 class="h3s">Toolbar</h3>
+<table class="reft"><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>WL/WW</td><td>Drag the image to change window level and width. Sideways changes the width, up or down changes the level.</td></tr>
+<tr><td>Move</td><td>Drag to move the image.</td></tr>
+<tr><td>Zoom</td><td>Drag up or down to zoom.</td></tr>
+<tr><td>Scroll</td><td>Drag up or down to move through slices.</td></tr>
+<tr><td>Length</td><td>Measure a distance in millimetres. Needs pixel spacing in the file.</td></tr>
+<tr><td>Angle</td><td>Click three points to measure an angle.</td></tr>
+<tr><td>Oval</td><td>Oval region of interest with mean, standard deviation and area.</td></tr>
+<tr><td>Pixel</td><td>Read the pixel value under the cursor.</td></tr>
+<tr><td>Invert</td><td>Invert the grayscale.</td></tr>
+<tr><td>Play</td><td>Play through the slices.</td></tr>
+<tr><td>Flip H, Flip V, Rotate</td><td>Mirror the image, or turn it 90 degrees clockwise.</td></tr>
+<tr><td>Reset</td><td>Reset window level, zoom, position, rotation and colour table.</td></tr>
+<tr><td>Open</td><td>Open DICOM files from your computer.</td></tr>
+<tr><td>Full screen</td><td>Fill the screen with the viewer.</td></tr>
+<tr><td>Display</td><td>Show the display check.</td></tr>
+<tr><td>Report</td><td>Open the report for the study.</td></tr>
+</tbody></table>
+<h3 class="h3s">Mouse and keyboard</h3>
+<p>Left-drag uses the selected tool. Right-drag changes window level. Middle-drag moves the image. The wheel scrolls slices and Ctrl plus the wheel zooms. After clicking the image, the arrow keys scroll, Home and End jump to the first and last slice, and space plays or stops cine.</p>
+<h3 class="h3s">Study database</h3>
+<p>Search and sort the list. On each row, Viewer opens the study, Clinical shows the clinical history and Report opens the report. These are available after you log in.</p>
+<h3 class="h3s">Reports</h3>
+<p>A report has findings and an impression. Status is Draft or Final. Final freezes that version. Print, Copy text and Share send the text out of the page. Reports are kept in memory only.</p>
+<p class="cta"><a class="btn" href="#suptut" data-pg="sup-tut">Step-by-step tutorials</a></p></section>
+
+<section id="ressample" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Sample studies</p><h2>Sample studies</h2>
+<p class="lead">Everything shown in this demonstration is synthetic.</p>
+<div class="grid">
+<div class="card"><h3>Generated in your browser</h3><p>The sample images are drawn by the page itself. They are not scans of a real person and no patient data is included.</p></div>
+<div class="card"><h3>Study database</h3><p>The study list holds made-up patients so you can try search, sort, Viewer, Clinical and Report. <a href="#worklist" data-leave>Go to the study database</a>.</p></div>
+<div class="card"><h3>Sample CT series</h3><p>The sample CT is a stack of slices, so you can scroll, play cine and try coronal and sagittal planes. <a href="#viewer" data-leave>Open the viewer</a>.</p></div>
+<div class="card"><h3>Your own files</h3><p>Use Open in the viewer to load DICOM files from your computer. Files stay in your browser. Only open studies you are allowed to use, and not on a shared computer.</p></div>
+</div></section>
+
+<section id="resfmt" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Supported file types</p><h2>Supported file types</h2>
+<p class="lead">Single-channel DICOM files only.</p>
+<table class="reft"><thead><tr><th>Transfer syntax</th><th>Status</th></tr></thead><tbody>
+<tr><td>Implicit VR Little Endian</td><td>Supported</td></tr>
+<tr><td>Explicit VR Little Endian</td><td>Supported</td></tr>
+<tr><td>RLE Lossless</td><td>Supported</td></tr>
+<tr><td>JPEG baseline (8-bit)</td><td>Supported, shown with a lossy compression flag</td></tr>
+<tr><td>JPEG extended (8-bit only)</td><td>Supported, shown with a lossy compression flag</td></tr>
+<tr><td>JPEG Lossless</td><td>Supported</td></tr>
+<tr><td>JPEG 2000</td><td>Supported, lossy files are flagged</td></tr>
+<tr><td>JPEG-LS</td><td>Not supported</td></tr>
+<tr><td>12-bit lossy JPEG</td><td>Not supported</td></tr>
+<tr><td>Colour images</td><td>Not supported</td></tr>
+</tbody></table>
+<p class="note2">Also not supported: presentation states and DICOM networking. When a file is refused, the viewer names the reason. See the <a href="#supfaq" data-pg="sup-faq">FAQ</a>.</p></section>
+
+<section id="ressoup" class="pagesec"><p class="crumb"><a href="#resources" data-pg="resources">Resources</a> / Third-party software</p><h2>Third-party software</h2>
+<p class="lead">Open-source decoders bundled unmodified in this page.</p>
+<table class="reft"><thead><tr><th>Component</th><th>Version</th><th>Licence</th><th>Used for</th></tr></thead><tbody>
+<tr><td>jpeg-lossless-decoder-js</td><td>2.1.2</td><td>MIT</td><td>JPEG Lossless</td></tr>
+<tr><td>jpeg-js</td><td>0.4.4</td><td>BSD-3-Clause</td><td>JPEG baseline and extended</td></tr>
+<tr><td>@cornerstonejs/codec-openjpeg (OpenJPEG)</td><td>1.3.6</td><td>MIT (OpenJPEG: BSD-2-Clause)</td><td>JPEG 2000, decode only</td></tr>
+</tbody></table>
+<p class="note2">NanoView PACS is demonstration software with no regulatory clearance. These components have not been reviewed for clinical use.</p></section>
+<section id="support" class="pagesec"><h2>Support</h2>
+<p class="lead">This is a demonstration site, so there is no support desk or phone line. These pages cover what you may need.</p>
+<div class="grid suplinks"><a class="card" href="#supstart" data-pg="sup-start"><h3>Getting started</h3><p>Open the viewer and make a first report.</p></a><a class="card" href="#suptut" data-pg="sup-tut"><h3>Tutorials</h3><p>Step-by-step guides.</p></a><a class="card" href="#suphelp" data-pg="sup-help"><h3>Help center</h3><p>Topics and where to find answers.</p></a><a class="card" href="#supfaq" data-pg="sup-faq"><h3>FAQ</h3><p>Quick answers.</p></a><a class="card" href="#supprivacy" data-pg="sup-privacy"><h3>Privacy and data FAQ</h3><p>What stays in your browser.</p></a><a class="card" href="#supkb" data-pg="sup-kb"><h3>Knowledge base</h3><p>Reference articles and glossary.</p></a></div>
+<div class="grid">
+<div class="card"><h3>Using the viewer</h3><p>Left-drag uses the selected tool, right-drag changes window level, the wheel scrolls slices and Ctrl plus wheel zooms. Arrow keys, Home, End and space also work after you click the image.</p></div>
+<div class="card"><h3>Display check</h3><p>Use Display in the viewer toolbar to check the black-to-white ramp on your screen. The page cannot verify calibration.</p></div>
+<div class="card"><h3>A file will not open</h3><p>Check that it is a single-channel DICOM file in a supported type. The viewer names the reason when it refuses a file.</p></div>
+</div></section>
+<section id="about" class="pagesec"><h2>About NanoView PACS</h2>
+<div class="card"><p>NanoView PACS is a demonstration of browser-based DICOM viewing and a study database. Images and reports stay in your browser and are not uploaded. It has not been cleared by the FDA or any other regulator and is not for diagnostic use. The sample studies use a synthetic image, not patient data.</p></div>
+</section>
 </main>
 <footer>NanoView PACS is a demo site and has no regulatory clearance. Not for diagnostic use. Draft intended use: display of DICOM images for diagnostic review by licensed practitioners, excluding mammography and mobile devices. The sample image is generated in your browser.</footer>
 <dialog id="dlg"></dialog>
@@ -433,8 +834,8 @@ stage.addEventListener('pointermove',function(e){if(S.tool!=='probe')return;var 
 var tm=null;document.getElementById('play').onclick=function(){if(tm){clearInterval(tm);tm=null;this.setAttribute('aria-pressed',false);return}if(S.slices.length<2){msg('Cine needs a multi-slice series.');return}this.setAttribute('aria-pressed',true);tm=setInterval(function(){var ax=S.view==='ax',m=ax?S.slices.length:(S.view==='cor'?S.h:S.w),k=ax?'i':'c';S[k]=(S[k]+(ax?1:2))%m;draw()},120)};
 document.getElementById('fs').onclick=function(){var v=document.getElementById('viewer');if(document.fullscreenElement)document.exitFullscreen();else if(v.requestFullscreen)v.requestFullscreen()};
 document.addEventListener('fullscreenchange',function(){setTimeout(draw,50)});
-function apply(st){S.slices=st.slices;S.w=st.w;S.h=st.h;S.i=st.i;S.c=st.c;S.wc=st.wc;S.ww=st.ww;S.def=[st.wc,st.ww];S.sp=st.sp;S.fz=st.fz;S.info=st.info;S.zoom=1;S.px=S.py=0;S.meas={};S.view='ax';S.rot=S.fx=S.fy=0;S.m1=st.m1;S.nosp=st.nosp;S.iop=st.iop;S.zs=st.zs||null;S.po=st.po||'';S.warn=st.warn||'';S.pad=st.pad===undefined?null:st.pad;S.live=null;S.ap=[];draw();markActive()}
-function addRow(st){var i=st.info,t=new Date(),d=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);ROWS.unshift({pn:i.pn,mod:i.mod,desc:i.desc,d:d,n:st.slices.length,status:'Local',sample:0,st:st});dbS.sel=ROWS[0];renderDB();showPrev();addSeries(st)}
+function apply(st){S.rid=st.rid===undefined?null:st.rid;S.slices=st.slices;S.w=st.w;S.h=st.h;S.i=st.i;S.c=st.c;S.wc=st.wc;S.ww=st.ww;S.def=[st.wc,st.ww];S.sp=st.sp;S.fz=st.fz;S.info=st.info;S.zoom=1;S.px=S.py=0;S.meas={};S.view='ax';S.rot=S.fx=S.fy=0;S.m1=st.m1;S.nosp=st.nosp;S.iop=st.iop;S.zs=st.zs||null;S.po=st.po||'';S.warn=st.warn||'';S.pad=st.pad===undefined?null:st.pad;S.live=null;S.ap=[];draw();markActive()}
+function addRow(st){var i=st.info,t=new Date(),d=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);ROWS.unshift({id:RID++,pn:i.pn,mod:i.mod,desc:i.desc,d:d,n:st.slices.length,status:'Local',sample:0,st:st});st.rid=ROWS[0].id;S.rid=st.rid;dbS.sel=ROWS[0];renderDB();showPrev();addSeries(st)}
 function loadFiles(fl){fl=[].slice.call(fl);var out=[],bad='',n=fl.length;if(!n)return;
  if(NVJ2Kp&&!NVJ2K&&!NVJ2Kfail){NVJ2Kp.then(function(){loadFiles(fl)});return}
  fl.forEach(function(f){var r=new FileReader();r.onload=function(){try{expand(parse(r.result)).forEach(function(q){out.push(q)})}catch(x){bad=x.message}if(--n===0)done()};r.readAsArrayBuffer(f)});
@@ -444,19 +845,90 @@ function loadFiles(fl){fl=[].slice.call(fl);var out=[],bad='',n=fl.length;if(!n)
   var d=out[0],fz=5;if(out.length>1&&key==='z')fz=Math.max(1,Math.round(Math.abs(out[1].z-out[0].z)/d.sp));
   var st={slices:out.map(function(o){return o.px}),w:d.w,h:d.h,i:out.length>>1,c:d.h>>1,wc:d.wc,ww:d.ww,sp:d.sp,fz:fz,m1:d.m1,nosp:d.nosp,iop:d.iop,zs:(key==='z'?out.map(function(o){return o.z}):null),po:d.po,pad:d.pad,warn:[(d.warns&&d.warns.length?'NOT APPLIED: '+d.warns.join(', ')+' present in file':''),(out.some(function(o){return o.lossy})?'LOSSY COMPRESSION: fine detail may differ from the original':'')].filter(Boolean).join('. '),info:{pn:d.pn,pid:d.pid,lat:d.lat,mod:d.mod,desc:d.desc+(out.length>1?' ('+out.length+' images)':'')}};
   apply(st);addRow(st);msg((d.mod==='MG'?'Mammography is outside the intended use of this viewer and is shown for reference only. ':'')+'Opened '+out.length+' image(s). Files stay in your browser.'+(bad?' Some files were skipped: '+bad:''))}}
-document.getElementById('file').onchange=function(e){loadFiles(e.target.files);e.target.value=''};
-var dlg=document.getElementById('dlg'),acct=document.getElementById('acct'),user=null;
+document.getElementById('file').onchange=function(e){loadFiles(e.target.files);e.target.value=''};window.__nvLoad=loadFiles;
+var dlg=document.getElementById('dlg'),acct=document.getElementById('acct'),user=null,dname='';
+function loginAs(u,n){showPage(null);['em','pw','sn','se','sp'].forEach(function(id){var x=document.getElementById(id);if(x)x.value=''});user=u;dname=n||'';acct.textContent='Upload studies';document.body.classList.add('signed');document.body.classList.remove('inview');profShow();dlg.close();window.scrollTo(0,0)}
 function dialog(){
- if(!user){dlg.innerHTML='<h3>Sign in</h3><p class="hint">Demo only. Nothing is sent or stored.</p><p><input id="em" type="email" placeholder="you@hospital.org" aria-label="Email"></p><p><input id="pw" type="password" placeholder="Password" aria-label="Password"></p><p><button class="btn" id="go" type="button">Sign in</button> <button class="btn alt" id="cl" type="button">Cancel</button></p>';
-  document.getElementById('go').onclick=function(){user=document.getElementById('em').value||'demo user';acct.textContent='Upload studies';dialog()}}
- else{dlg.innerHTML='<h3>Upload studies</h3><p class="hint">Signed in as <b id="who"></b>. Choose several slices of one series to stack them.</p><label class="drop" id="dz">Drop DICOM files here or click to choose<input id="up" type="file" multiple hidden></label><p><button class="btn alt" id="cl" type="button">Close</button> <button class="btn alt" id="so" type="button">Sign out</button></p>';
+ if(!user){dlg.close();showPage('account')}
+ else{dlg.innerHTML='<h3>Upload studies</h3><p class="hint">Logged in as <b id="who"></b>. Choose several slices of one series to stack them.</p><label class="drop" id="dz">Drop DICOM files here or click to choose<input id="up" type="file" multiple hidden></label><p><button class="btn alt" id="cl" type="button">Close</button> <button class="btn alt" id="so" type="button">Log out</button></p>';
   document.getElementById('who').textContent=user;var dz=document.getElementById('dz');
   document.getElementById('up').onchange=function(e){loadFiles(e.target.files);dlg.close()};
   dz.ondragover=function(e){e.preventDefault();dz.classList.add('on')};dz.ondragleave=function(){dz.classList.remove('on')};
   dz.ondrop=function(e){e.preventDefault();loadFiles(e.dataTransfer.files);dlg.close()};
-  document.getElementById('so').onclick=function(){user=null;acct.textContent='Sign in';dialog()}}
+  document.getElementById('so').onclick=function(){signOut();dlg.close()}}
  document.getElementById('cl').onclick=function(){dlg.close()}}
-acct.onclick=function(e){e.preventDefault();dialog();if(!dlg.open)dlg.showModal()};
+function profShow(){var p=document.getElementById('prof');if(!user){p.hidden=true;return}
+ var raw=String(user).trim(),nm=raw.indexOf('@')>0?raw.slice(0,raw.indexOf('@')):raw;nm=nm.replace(/[._-]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})||'Demo user';if(dname)nm=dname;
+ document.getElementById('pnm').textContent=nm;document.getElementById('pav').textContent=nm.charAt(0).toUpperCase();p.title='Profile: '+raw;p.setAttribute('aria-label','Profile: '+nm);p.hidden=false}
+function signOut(){user=null;dname='';acct.textContent='My account';document.body.classList.remove('signed','inview');pmenu(false);profShow()}
+function pmenu(on){var m=document.getElementById('pmenu'),b=document.getElementById('prof');m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){document.getElementById('pmh').textContent='Logged in as '+user;var f=document.getElementById('pset');f.focus()}}
+document.getElementById('prof').onclick=function(e){e.stopPropagation();pmenu(document.getElementById('pmenu').hidden)};
+document.getElementById('pmenu').onclick=function(e){e.stopPropagation()};
+document.addEventListener('click',function(){pmenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('pmenu').hidden){pmenu(false);document.getElementById('prof').focus()}});
+document.getElementById('pout').onclick=function(){signOut()};
+document.getElementById('pset').onclick=function(){pmenu(false);
+ dlg.innerHTML='<h3>Profile settings</h3><p class="hint">Demo only. Nothing is sent or stored, and the name is lost when you reload.</p><p class="hint">Logged in as <b id="pse"></b></p><p><label for="pdn" class="hint">Display name</label><input id="pdn" type="text" aria-label="Display name"></p><p><button class="btn" id="psv" type="button">Save</button> <button class="btn alt" id="pcn" type="button">Cancel</button></p>';
+ document.getElementById('pse').textContent=user;var i=document.getElementById('pdn');i.value=document.getElementById('pnm').textContent;
+ document.getElementById('psv').onclick=function(){dname=i.value.trim();profShow();dlg.close()};
+ document.getElementById('pcn').onclick=function(){dlg.close()};
+ i.onkeydown=function(e){if(e.key==='Enter')document.getElementById('psv').click()};
+ if(!dlg.open)dlg.showModal();i.focus();i.select()};
+acct.onclick=function(e){e.preventDefault();if(!user){showPage('account');return}dialog();if(!dlg.open)dlg.showModal()};
+(function(){var seed=7;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function ell(g,x,y,rx,ry,f){g.beginPath();g.ellipse(x,y,rx,ry,0,0,6.2832);g.fillStyle=f;g.fill()}
+function draw(c,big){var g=c.getContext('2d'),w=c.width,h=c.height;g.fillStyle='#000';g.fillRect(0,0,w,h);seed=7;
+ var cx=w/2,cy=h*.53,rx=w*.40,ry=h*.34,gr=g.createRadialGradient(cx,cy,ry*.2,cx,cy,rx);gr.addColorStop(0,'#6a6a6a');gr.addColorStop(1,'#515151');
+ ell(g,cx,cy,rx+w*.012,ry+h*.016,'#9a9a9a');ell(g,cx,cy,rx,ry,gr);
+ ell(g,cx-rx*.44,cy-ry*.06,rx*.36,ry*.62,'#101010');ell(g,cx+rx*.44,cy-ry*.06,rx*.36,ry*.62,'#101010');
+ var n=big?70:18;for(var k=0;k<n;k++){var side=k%2?1:-1,px=cx+side*rx*(.14+rnd()*.62),py=cy+(rnd()-.55)*ry*1.0,r=(big?1.2:.7)+rnd()*(big?3:1.4);ell(g,px,py,r,r,'rgba(150,150,150,'+(.35+rnd()*.4)+')')}
+ ell(g,cx-rx*.06,cy+ry*.02,rx*.2,ry*.3,'#767676');ell(g,cx-rx*.02,cy-ry*.04,rx*.1,ry*.14,'#8a8a8a');
+ ell(g,cx,cy+ry*.78,rx*.1,ry*.16,'#d6d6d6');ell(g,cx,cy+ry*.78,rx*.035,ry*.06,'#222');
+ for(var a=0;a<28;a++){var t=3.6+a*(2.4/27),qx=cx+Math.cos(t)*(rx*.97),qy=cy-Math.sin(t)*(ry*.97)*-1;if(qy>cy+ry*.55)continue;ell(g,qx,qy,big?5:2,big?3:1.4,'#cfcfcf')}
+ for(var a2=0;a2<28;a2++){var t2=-0.46+a2*(2.4/27),qx2=cx+Math.cos(t2+3.14)*(-rx*.97)*-1,qy2=cy+Math.sin(t2)*ry*.97;if(qy2>cy+ry*.55)continue;ell(g,qx2,qy2,big?5:2,big?3:1.4,'#cfcfcf')}
+ var im=g.getImageData(0,0,w,h),d=im.data;for(var i=0;i<d.length;i+=4){var v=(rnd()-.5)*(big?14:8);d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(im,0,0);
+ if(!big)return;g.font='500 12px "IBM Plex Sans",system-ui,sans-serif';g.fillStyle='#d9dde1';
+ g.fillText('Synthetic phantom',12,20);g.fillText('CT  Axial',12,36);g.textAlign='right';g.fillText('W 1500  L -600',w-12,20);g.fillText('Im 20 / 40',w-12,h-12);g.textAlign='left';g.fillText('Zoom 100%',12,h-12);
+ g.fillStyle='#8ee0ea';g.textAlign='center';g.fillText('A',w/2,18);g.fillText('P',w/2,h-12);g.textAlign='left';g.fillText('R',w-34,h/2);g.fillText('L',12,h/2);
+ g.strokeStyle='#f0b429';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-rx*.62,cy-ry*.55);g.lineTo(cx-rx*.18,cy-ry*.55);g.stroke();
+ [cx-rx*.62,cx-rx*.18].forEach(function(x){g.beginPath();g.arc(x,cy-ry*.55,3.2,0,6.2832);g.stroke()});g.fillStyle='#f0b429';g.fillText('64.2 mm',cx-rx*.6,cy-ry*.55-8)}
+try{(function(){})()}catch(e){}
+function drawCor(c){var g=c.getContext('2d'),w=c.width,h=c.height;g.fillStyle='#000';g.fillRect(0,0,w,h);seed=11;
+ g.fillStyle='#8a8a8a';g.beginPath();g.roundRect?g.roundRect(w*.14,h*.04,w*.72,h*.92,w*.2):g.rect(w*.14,h*.04,w*.72,h*.92);g.fill();
+ g.fillStyle='#585858';g.beginPath();g.roundRect?g.roundRect(w*.17,h*.07,w*.66,h*.86,w*.18):g.rect(w*.17,h*.07,w*.66,h*.86);g.fill();
+ ell(g,w*.35,h*.37,w*.14,h*.26,'#101010');ell(g,w*.65,h*.37,w*.14,h*.26,'#101010');ell(g,w*.5,h*.42,w*.07,h*.16,'#7a7a7a');
+ for(var k=0;k<40;k++){var sd=k%2?1:-1;ell(g,w*.5+sd*w*(.07+rnd()*.15),h*(.16+rnd()*.42),1+rnd()*2,1+rnd()*2,'rgba(150,150,150,.6)')}
+ g.fillStyle='#d0d0d0';g.fillRect(w*.485,h*.1,w*.03,h*.82);ell(g,w*.5,h*.72,w*.2,h*.12,'#6f6f6f');
+ var im=g.getImageData(0,0,w,h),d=im.data;for(var i=0;i<d.length;i+=4){var v=(rnd()-.5)*10;d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(im,0,0)}
+function drawSag(c){var g=c.getContext('2d'),w=c.width,h=c.height;g.fillStyle='#000';g.fillRect(0,0,w,h);seed=13;
+ ell(g,w*.5,h*.5,w*.3,h*.46,'#8a8a8a');ell(g,w*.5,h*.5,w*.27,h*.43,'#585858');ell(g,w*.45,h*.4,w*.15,h*.26,'#101010');ell(g,w*.43,h*.46,w*.07,h*.12,'#7a7a7a');
+ for(var k=0;k<22;k++){ell(g,w*(.34+rnd()*.2),h*(.2+rnd()*.4),1+rnd()*2,1+rnd()*2,'rgba(150,150,150,.6)')}
+ for(var j=0;j<9;j++){g.fillStyle='#d6d6d6';g.fillRect(w*.7,h*(.12+j*.085),w*.06,h*.06)}
+ var im=g.getImageData(0,0,w,h),d=im.data;for(var i=0;i<d.length;i+=4){var v=(rnd()-.5)*10;d[i]+=v;d[i+1]+=v;d[i+2]+=v}g.putImageData(im,0,0)}
+try{draw(document.getElementById('oc1'),true);draw(document.getElementById('oa'),false);drawCor(document.getElementById('oco'));drawSag(document.getElementById('osa'))}catch(e){}
+try{draw(document.getElementById('hc'),true);['hs1','hs2','hs3'].forEach(function(id){draw(document.getElementById(id),false)})}catch(e){}})();
+var _apv=apply;apply=function(){if(document.body.classList.contains('signed'))document.body.classList.add('inview');return _apv.apply(this,arguments)};
+function showPage(n){var b=document.body;if(n)b.setAttribute('data-page',n);else b.removeAttribute('data-page');b.classList.toggle('ovp',n==='overview');
+ [].forEach.call(document.querySelectorAll('#navlinks a'),function(a){if(a.closest('.ddm'))return;var m=a.dataset.pg||(a.id==='acct'&&!user?'account':a.id==='signup'?'signup':'');if(m&&(m===n||(m==='support'&&n&&n.indexOf('sup-')===0)||(m==='resources'&&n&&n.indexOf('res-')===0)||(m==='products'&&n&&n.indexOf('pr-')===0)))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ ['ddsup','ddres','ddprod'].forEach(function(i){var d=document.getElementById(i);if(d){d.classList.remove('open');d.firstChild.setAttribute('aria-expanded','false')}});
+ if(n)b.classList.remove('inview');window.scrollTo({top:0,behavior:'auto'})}
+function ovSet(on){showPage(on?'overview':null)}
+[].forEach.call(document.querySelectorAll('[data-pg]'),function(a){a.addEventListener('click',function(e){e.preventDefault();showPage(a.dataset.pg)})});
+(function(){['ddsup','ddres','ddprod'].forEach(function(i){var dd=document.getElementById(i),b=dd.firstChild;
+ b.addEventListener('click',function(){dd.classList.add('open');b.setAttribute('aria-expanded','true')});
+ document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+ dd.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})});
+ var q=document.getElementById('kbq'),n=document.getElementById('kbn');q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),c=0,l=[].slice.call(document.querySelectorAll('#kbl details'));l.forEach(function(d){var ok=!t||d.textContent.toLowerCase().indexOf(t)>=0;d.hidden=!ok;if(ok)c++;if(t&&ok)d.open=true;if(!t)d.open=false});n.textContent=t?(c+' of '+l.length+' articles match'):''})})();
+[].forEach.call(document.querySelectorAll('[data-leave]'),function(a){a.addEventListener('click',function(){showPage(null);var t=document.querySelector(a.getAttribute('href'));if(t)setTimeout(function(){t.scrollIntoView()},0)})});
+document.getElementById('signup').onclick=function(e){e.preventDefault();if(user)return;showPage('signup')};
+document.getElementById('tosu').onclick=function(e){e.preventDefault();showPage('signup')};
+document.getElementById('tolg').onclick=function(e){e.preventDefault();showPage('account')};
+document.getElementById('go').onclick=function(){loginAs(document.getElementById('em').value||'demo user','')};
+document.getElementById('sgo').onclick=function(){var n=document.getElementById('sn').value.trim(),e=document.getElementById('se').value.trim();if(!n||e.indexOf('@')<1){document.getElementById('serr').textContent='Enter your name and an email address.';return}document.getElementById('serr').textContent='';loginAs(e,n)};
+['em','pw'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()})});
+['sn','se','sp'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('sgo').click()})});
+document.getElementById('home').onclick=function(e){e.preventDefault();showPage(null);document.body.classList.remove('inview')};
+document.getElementById('bk').onclick=function(e){e.preventDefault();document.body.classList.remove('inview');window.scrollTo(0,0)};
 (function(){var m=document.getElementById('mob'),t=window.matchMedia('(pointer:coarse), (max-width:820px)');function f(){m.hidden=!t.matches}f();if(t.addEventListener)t.addEventListener('change',f)})();
 S.iop=[1,0,0,0,1,0];S.m1=0;S.nosp=0;
 var mkEls={};[['t','top:24px;left:50%'],['b','top:calc(100% - 24px);left:50%'],['l','left:24px;top:50%'],['r','left:calc(100% - 24px);top:50%']].forEach(function(a){var e=document.createElement('div');e.className='ov';e.style.cssText=a[1]+';transform:translate(-50%,-50%);font-size:18px;font-weight:600;color:#f0b429';stage.appendChild(e);mkEls[a[0]]=e});mkEls.f=document.getElementById('flags');
@@ -481,13 +953,13 @@ function cur0(){var Z=S.slices.length,W=S.w,H=S.h;S.apx=false;if(S.view==='ax'||
    for(var x=0;x<ww;x++){var i0=cor?c*W+x:x*W+c,v=s0[i0]+(s1[i0]-s0[i0])*t;a[row+x]=T===Int16Array?Math.round(v):v}}}
  else{S.apx=true;var fz=S.fz||5;h=Z*fz;a=new T(ww*h);for(var z=0;z<Z;z++){var s=S.slices[z];for(var f=0;f<fz;f++){var r2=((Z-1-z)*fz+f)*ww;for(var x2=0;x2<ww;x2++)a[r2+x2]=cor?s[c*W+x2]:s[x2*W+c]}}}
  return{a:a,w:ww,h:h,n:cor?H:W}}
-var VER='0.11.0 (13 Dec 2026)';S.dispOK=false;S.warn='';S.po='';S.pad=null;
+var VER='0.13.0 (13 Dec 2026)';S.dispOK=false;S.warn='';S.po='';S.pad=null;
 function slPos(s,o){var p=String(s||'').split('\\').map(parseFloat),q=Array.isArray(o)?o:String(o||'').split('\\').map(parseFloat);if(p.length<3||p.some(isNaN))return 0;if(q.length===6&&q.every(isFinite))return p[0]*(q[1]*q[5]-q[2]*q[4])+p[1]*(q[2]*q[3]-q[0]*q[5])+p[2]*(q[0]*q[4]-q[1]*q[3]);return p[2]}
 function expand(d){if(!d.nf||d.nf<2)return[d];var n=d.w*d.h,zs=d.ipps.length===d.nf?d.ipps.map(function(s){return slPos(s,d.iop)}):null,r=[];if(zs&&zs.some(isNaN))zs=null;
  for(var f=0;f<d.nf;f++){var o=Object.assign({},d);o.px=d.px.subarray(f*n,(f+1)*n);o.ord=f;o.z=zs?zs[f]:0;r.push(o)}return r}
 var d2=document.createElement('dialog');document.body.appendChild(d2);
 function info(h){d2.innerHTML=h+"<p><button class='btn alt' id='x2' type='button'>Close</button></p>";document.getElementById('x2').onclick=function(){d2.close()};if(!d2.open)d2.showModal()}
-document.getElementById('ab').onclick=function(){info("<h3>About NanoView PACS</h3><p>Version "+VER+". Demonstration software with no regulatory clearance. Not for diagnostic use.</p><p><b>Draft intended use (not cleared):</b> display of DICOM images for diagnostic review by licensed practitioners, excluding mammography and mobile devices.</p><p><b>Supported:</b> grayscale DICOM in Implicit and Explicit VR Little Endian, RLE Lossless, JPEG baseline (8-bit), JPEG Lossless and JPEG 2000, single and multi-frame, pixel padding, MONOCHROME1.</p><p><b>Not supported:</b> JPEG-LS, 12-bit lossy JPEG, JPEG 2000 Part 2, colour, presentation states, DICOM networking. Lossy compressed images are flagged on screen. Third-party decoders: jpeg-lossless-decoder-js, jpeg-js and OpenJPEG (versions in the page source). Colour tables are pseudo-colour for visualisation only. Modality and VOI LUT sequences are detected and flagged on screen, but not applied.</p><p>Decoders: JPEG baseline and JPEG Lossless "+(window.NVCodec?'ready':'unavailable')+"; JPEG 2000 "+(NVJ2K?'ready':(NVJ2Kfail?'unavailable in this browser session':'still loading'))+".</p><p>Manufacturer and contact details: to be added. UDI: not assigned.</p>")};
+document.getElementById('ab').onclick=function(){info("<h3>About NanoView PACS</h3><p>Version "+VER+". Demonstration software with no regulatory clearance. Not for diagnostic use.</p><p><b>Draft intended use (not cleared):</b> display of DICOM images for diagnostic review by licensed practitioners, excluding mammography and mobile devices.</p><p><b>Supported:</b> grayscale DICOM in Implicit and Explicit VR Little Endian, RLE Lossless, JPEG baseline (8-bit), JPEG Lossless and JPEG 2000, single and multi-frame, pixel padding, MONOCHROME1.</p><p><b>Not supported:</b> JPEG-LS, 12-bit lossy JPEG, JPEG 2000 Part 2, colour, presentation states, DICOM networking. Lossy compressed images are flagged on screen. Report pages can be frozen as a final copy, but have no login or signature. They are kept in memory only and lost on reload, and are not a medical record. Third-party decoders: jpeg-lossless-decoder-js, jpeg-js and OpenJPEG (versions in the page source). Colour tables are pseudo-colour for visualisation only. Modality and VOI LUT sequences are detected and flagged on screen, but not applied.</p><p>Decoders: JPEG baseline and JPEG Lossless "+(window.NVCodec?'ready':'unavailable')+"; JPEG 2000 "+(NVJ2K?'ready':(NVJ2Kfail?'unavailable in this browser session':'still loading'))+".</p><p>Manufacturer and contact details: to be added. UDI: not assigned.</p>")};
 document.getElementById('dc').onclick=function(){info("<h3>Display check</h3><p class='hint'>This software cannot verify calibration. Use a diagnostic display calibrated to the DICOM grayscale standard, in controlled ambient light.</p><div style='height:28px;background:linear-gradient(90deg,#000,#fff);border:1px solid #888'></div><div style='display:flex;margin:8px 0'><div style='flex:1;background:#000;height:60px;display:flex;align-items:center;justify-content:center'><span style='width:34px;height:34px;background:#0d0d0d'></span></div><div style='flex:1;background:#fff;height:60px;display:flex;align-items:center;justify-content:center'><span style='width:34px;height:34px;background:#f2f2f2'></span></div></div><p class='hint'>You should see the dark square on the black patch and the light square on the white patch. If you cannot, do not use this display for diagnostic review.</p><label><input type='checkbox' id='ok2'> I have checked this display and it is calibrated and suitable for diagnostic review</label>");var c=document.getElementById('ok2');c.checked=!!S.dispOK;c.onchange=function(){S.dispOK=c.checked;draw()}};
 
 /* ---- workstation layer: colour tables, presets, panels, database ---- */
@@ -562,7 +1034,7 @@ function markActive(){[].forEach.call(document.querySelectorAll('#thumbs .th'),f
 function addSeries(st){SER.push(st);renderThumbs()}
 
 /* database window */
-var ROWS=[
+var RID=0,ROWS=[
  {pn:'DOE, JANE',mod:'CT',desc:'Chest without contrast',d:'2026-12-12',n:40,status:'Unread',sample:1},
  {pn:'SHARMA, ARUN',mod:'MR',desc:'Brain with contrast',d:'2026-12-12',n:312,status:'In review',sample:1},
  {pn:'KHAN, SANA',mod:'CR',desc:'Chest PA and lateral',d:'2026-12-11',n:2,status:'Reported',sample:1},
@@ -572,17 +1044,20 @@ var dbS={a:'all',k:'d',dir:-1,q:'',sel:null},st0=null,MON=['Jan','Feb','Mar','Ap
 function fmtD(d){var p=d.split('-');return +p[2]+' '+MON[p[1]-1]+' '+p[0]}
 function inAlbum(r,a){return a==='all'||(a==='local'?!r.sample:r.status===a)}
 function dbRows(){var q=dbS.q.toLowerCase();return ROWS.filter(function(r){return inAlbum(r,dbS.a)&&(!q||(r.pn+' '+r.desc+' '+r.mod).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){var x=a[dbS.k],y=b[dbS.k];return (x<y?-1:x>y?1:0)*dbS.dir})}
-function stFor(r){return r.st||Object.assign({},st0,{info:{pn:r.pn.replace(',',''),pid:'',mod:'CT',desc:r.desc+' (synthetic sample)'}})}
+function stFor(r){return r.st||Object.assign({},st0,{rid:r.id,info:{pn:r.pn.replace(',',''),pid:'',mod:'CT',desc:r.desc+' (synthetic sample)'}})}
 function openRow(r){apply(stFor(r));document.getElementById('viewer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
 function selRow(r){dbS.sel=r;[].forEach.call(document.querySelectorAll('#wl tr.row'),function(tr){tr.setAttribute('aria-selected',tr._r===r?'true':'false')});showPrev()}
 function renderDB(){var tb=document.getElementById('wl'),rows=dbRows();tb.textContent='';
  rows.forEach(function(r){var tr=document.createElement('tr');tr.className='row';tr.tabIndex=0;tr._r=r;tr.setAttribute('aria-selected',r===dbS.sel?'true':'false');
   [r.pn,r.mod,r.desc,fmtD(r.d),r.n,r.status].forEach(function(t,j){var td=document.createElement('td');if(j===5){var sp=document.createElement('span');sp.className='tag';sp.textContent=t;td.appendChild(sp)}else td.textContent=t;tr.appendChild(td)});
+  var tdv=document.createElement('td'),vb=document.createElement('button');vb.type='button';vb.className='rowrep';vb.textContent='Viewer';vb.setAttribute('aria-label','Open '+r.pn+' in the viewer');vb.onclick=function(e){e.stopPropagation();openRow(r)};vb.ondblclick=function(e){e.stopPropagation()};vb.onkeydown=function(e){e.stopPropagation()};tdv.appendChild(vb);tr.appendChild(tdv);
+  var tdc=document.createElement('td'),cb=document.createElement('button');cb.type='button';cb.className='rowrep';cb.textContent='Clinical';cb.setAttribute('aria-label','Clinical history for '+r.pn);cb.onclick=function(e){e.stopPropagation();selRow(r);openClin(r.id)};cb.ondblclick=function(e){e.stopPropagation()};cb.onkeydown=function(e){e.stopPropagation()};tdc.appendChild(cb);tr.appendChild(tdc);
+  var tdr=document.createElement('td'),rb=document.createElement('button');rb.type='button';rb.className='rowrep';rb.textContent='Report';rb.setAttribute('aria-label','Report for '+r.pn);rb.onclick=function(e){e.stopPropagation();selRow(r);openReport(r.id)};rb.ondblclick=function(e){e.stopPropagation()};rb.onkeydown=function(e){e.stopPropagation()};tdr.appendChild(rb);tr.appendChild(tdr);
   tr.onclick=function(){selRow(r)};tr.ondblclick=function(){openRow(r)};
   tr.onkeydown=function(e){if(e.key==='Enter'){openRow(r)}else if(e.key===' '){e.preventDefault();selRow(r)}
    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){var n=e.key==='ArrowDown'?tr.nextSibling:tr.previousSibling;if(n&&n._r){e.preventDefault();n.focus();selRow(n._r)}}};
   tb.appendChild(tr)});
- if(!rows.length){var tr2=document.createElement('tr'),td2=document.createElement('td');td2.colSpan=6;td2.className='none';td2.textContent='No studies match. Clear the search or choose another album.';tr2.appendChild(td2);tb.appendChild(tr2)}
+ if(!rows.length){var tr2=document.createElement('tr'),td2=document.createElement('td');td2.colSpan=9;td2.className='none';td2.textContent='No studies match. Clear the search or choose another album.';tr2.appendChild(td2);tb.appendChild(tr2)}
  [].forEach.call(document.querySelectorAll('.albums button'),function(b){b.querySelector('b').textContent=ROWS.filter(function(r){return inAlbum(r,b.dataset.a)}).length;b.setAttribute('aria-pressed',b.dataset.a===dbS.a)});
  [].forEach.call(document.querySelectorAll('.dbwin th'),function(th){if(th.dataset.k===dbS.k)th.setAttribute('aria-sort',dbS.dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
  document.getElementById('dbn').textContent=rows.length+' of '+ROWS.length+' studies'}
@@ -593,11 +1068,190 @@ function showPrev(){var r=dbS.sel,cvp=document.getElementById('pvc'),pc=cvp.getC
 document.getElementById('pvo').onclick=function(){if(dbS.sel)openRow(dbS.sel)};
 document.getElementById('dbq').oninput=function(){dbS.q=this.value;renderDB()};
 [].forEach.call(document.querySelectorAll('.albums button'),function(b){b.onclick=function(){dbS.a=b.dataset.a;renderDB()}});
-[].forEach.call(document.querySelectorAll('.dbwin th'),function(th){th.querySelector('button').onclick=function(){var k=th.dataset.k;if(dbS.k===k)dbS.dir=-dbS.dir;else{dbS.k=k;dbS.dir=1}renderDB()}});
+[].forEach.call(document.querySelectorAll('.dbwin th[data-k]'),function(th){th.querySelector('button').onclick=function(){var k=th.dataset.k;if(dbS.k===k)dbS.dir=-dbS.dir;else{dbS.k=k;dbS.dir=1}renderDB()}});
+
+/* ---- Report pages: drafts, and finalised (frozen) copies. Kept in memory only. ---- */
+ROWS.forEach(function(r){r.id=RID++});
+var REP={};
+var rd=document.createElement('dialog');rd.className='rpt';rd.setAttribute('aria-label','Study report');document.body.appendChild(rd);
+function rsave(){return true}/* reports are kept in memory only, never written to browser storage */
+function rkey(id){return id===null||id===undefined?'cur':String(id)}
+function rstudy(id){var r=null;if(id!==null&&id!==undefined)ROWS.forEach(function(x){if(x.id===id)r=x});
+ if(r)return{pn:r.pn,mod:r.mod,desc:r.desc,d:r.d,n:r.n,sample:r.sample};
+ var t=new Date(),i=S.info||{};return{pn:i.pn||'',mod:i.mod||'',desc:i.desc||'',d:t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2),n:S.slices.length,sample:0}}
+function rnew(stdy){return{find:'',imp:'',status:'Draft',imgs:[],t:'',frozen:false,fin:null,ver:1,amends:null}}
+function rrec(id,stdy){var k=rkey(id);if(!REP[k])REP[k]={recs:[rnew(stdy)],sel:0};return REP[k]}
+function rget(id,stdy){var q=rrec(id,stdy);return q.recs[q.sel]}
+var FINNOTE='Frozen in demonstration software that is not cleared and not for diagnostic use. There is no user login or electronic signature, so this is not proof of who wrote or approved the report. The freeze is enforced only inside this page.';
+function rfields(R){return[['Findings',R.find],['Impression',R.imp]]}
+function rstate(R){return R.frozen?'FINAL (frozen), version '+R.ver:'DRAFT, version '+R.ver}
+function rtext(id){var s0=rstudy(id),R=rget(id,s0),L=[];
+ if(R.frozen){L.push('FINAL REPORT (frozen), version '+R.ver+(R.amends?', amends version '+R.amends:''),'Frozen on '+R.fin.local,FINNOTE,'')}
+ else L.push('DRAFT REPORT, version '+R.ver+'. Not signed. Not a medical record. Demonstration software, not cleared, not for diagnostic use.','');
+ L.push('Patient: '+s0.pn,'Study: '+s0.mod+'  '+s0.desc,'Date: '+s0.d+'  Images: '+s0.n,'Status: '+R.status,'');
+ rfields(R).forEach(function(f){L.push(f[0].toUpperCase());L.push(f[1]||'(none)');L.push('')});
+ if(R.imgs.length){L.push('KEY IMAGES (screenshots for illustration only)');R.imgs.forEach(function(m,i){L.push((i+1)+'. '+(m.cap||'(no caption)'))});L.push('')}
+;L.push('Last edited: '+(R.t||'(not edited)'));return L.join('\n')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rhtml(id){var s0=rstudy(id),R=rget(id,s0),h='<!doctype html><meta charset="utf-8"><title>'+(R.frozen?'Final':'Draft')+' report</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#111}.w{background:#fff3cd;border:1px solid #e0c36a;padding:8px 12px;font-size:13px}.f{background:#e3f1e6;border:2px solid #1d6b3a;padding:10px 14px;font-size:13px}.f h1{margin:0 0 4px;font-size:22px;color:#14522b}h2{margin:16px 0 4px;font-size:15px;text-transform:uppercase}pre{white-space:pre-wrap;font:inherit;margin:0}.h{font:12px ui-monospace,monospace;word-break:break-all}img{max-width:300px;margin:6px 10px 0 0;background:#000}</style>';
+ if(R.frozen)h+='<div class="f"><h1>FINAL REPORT (frozen)</h1>Version '+R.ver+(R.amends?', amends version '+R.amends:'')+'. Frozen on '+esc(R.fin.local)+'.<br><small>'+esc(FINNOTE)+'</small></div>';
+ else h+='<p class="w"><b>DRAFT REPORT.</b> Not signed. Not a medical record. Produced by demonstration software that is not cleared and not for diagnostic use.</p>';
+ h+='<h1>Study report</h1><p><b>Patient:</b> '+esc(s0.pn)+'<br><b>Study:</b> '+esc(s0.mod+'  '+s0.desc)+'<br><b>Date:</b> '+esc(s0.d)+'  <b>Images:</b> '+esc(s0.n)+'<br><b>Status:</b> '+esc(R.status)+'</p>';
+ rfields(R).forEach(function(f){h+='<h2>'+f[0]+'</h2><pre>'+esc(f[1]||'(none)')+'</pre>'});
+ if(R.imgs.length){h+='<h2>Key images</h2><p style="font-size:12px">Screenshots for illustration only, not diagnostic copies.</p>';R.imgs.forEach(function(m){h+='<figure style="display:inline-block;margin:0"><img src="'+m.u+'" alt="Key image"><figcaption>'+esc(m.cap||'')+'</figcaption></figure>'})}
+ h+='<p><b>Last edited:</b> '+esc(R.t||'(not edited)')+'</p>';
+ if(R.frozen)h+='<p class="f"><b>FINAL (frozen), version '+R.ver+'.</b> Checksum <span class="h">'+esc(R.fin.hash)+'</span></p>';return h}
+function rhash(id,R){var s0=rstudy(id),str=JSON.stringify([s0.pn,s0.mod,s0.desc,s0.d,s0.n,R.ver,R.amends,R.find,R.imp,R.imgs.map(function(m){return[m.cap,m.u]}),R.fin.at]);
+ if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')});
+ var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return Promise.resolve('fnv1a-'+h.toString(16)+' (weak checksum, SHA-256 not available in this browser)')}
+function rdownload(id,ms){var html=rhtml(id),R=rget(id,rstudy(id)),fn=(R.frozen?'final':'draft')+'-report-v'+R.ver+'.html';
+ function plain(){try{var bl=new Blob([html],{type:'text/html'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ms.textContent='Download started.'}catch(e){ms.textContent='Download is blocked here. Use Copy text.'}}
+ if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(function(dl){if(!dl){plain();return}dl.save({filename:fn,data:html}).then(function(){ms.textContent='Saved.'},function(e){ms.textContent=(e&&e.code==='declined')?'Save cancelled.':'Save is not available here. Use Copy text.'})},function(){plain()})}else plain()}
+function openReport(id){var s0=rstudy(id),Q=rrec(id,s0),R=Q.recs[Q.sel],live=(S.rid===undefined?null:S.rid)===(id===undefined?null:id),fz=R.frozen;rd.textContent='';
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+ var hd=el('div','rh'+(fz?' fin':''),fz?'FINAL (frozen), version '+R.ver+'. '+FINNOTE:'Draft report. Demonstration software: not cleared, not for diagnostic use, no signature or sign-off. Not saved anywhere: it is kept in memory in this page and is lost when you reload or close it, unless you copy, print or download it. Do not rely on it as a medical record.');hd.setAttribute('role','note');rd.appendChild(hd);
+ var bd=el('div','rb');rd.appendChild(bd);
+ var top=el('div','rtop'),h2=el('h2','','Study report'),badge=el('span','badge '+(fz?'bf':'bd'),fz?'FINAL (frozen)':'DRAFT');top.appendChild(h2);top.appendChild(badge);
+ if(Q.recs.length>1){var vs=el('select','vs');vs.setAttribute('aria-label','Report version');Q.recs.forEach(function(r,i){var o=el('option','','Version '+r.ver+(r.frozen?' (final, frozen)':' (draft)'));o.value=i;vs.appendChild(o)});vs.value=Q.sel;vs.onchange=function(){Q.sel=+vs.value;openReport(id)};top.appendChild(vs)}
+ bd.appendChild(top);
+ if(fz){var fi=el('p','finline','Frozen on '+R.fin.local+(R.amends?'. Amends version '+R.amends:'')+'.');bd.appendChild(fi)}
+ else if(R.amends)bd.appendChild(el('p','note','This draft amends the frozen version '+R.amends+', which stays unchanged.'));
+ var mt=el('div','meta');[['Patient',s0.pn],['Study',s0.mod+'  '+s0.desc],['Date',s0.d],['Images',String(s0.n)]].forEach(function(p){var d=el('div');d.appendChild(el('b','',p[0]));d.appendChild(document.createTextNode(p[1]));mt.appendChild(d)});bd.appendChild(mt);
+ if(s0.sample)bd.appendChild(el('p','note','Sample study with synthetic data. Nothing here is about a real patient.'));
+ var ms=el('div','ms');ms.setAttribute('role','status');
+ function field(lab,key,big){var l=el('label','',lab),t=el('textarea',big?'big':'');t.value=R[key];t.id='rf-'+key;t.disabled=fz;l.htmlFor=t.id;if(!fz)t.oninput=function(){R[key]=t.value;R.t=new Date().toLocaleString()};bd.appendChild(l);bd.appendChild(t);return t}
+ var ft=field('Findings','find',true);
+ var im=el('div','imgs');R.imgs.forEach(function(m,i){var f=document.createElement('figure'),g=document.createElement('img');g.src=m.u;g.alt='Key image '+(i+1);var c=document.createElement('input');c.value=m.cap||'';c.disabled=fz;c.setAttribute('aria-label','Caption for key image '+(i+1));if(!fz)c.oninput=function(){m.cap=c.value};f.appendChild(g);f.appendChild(c);
+  if(!fz){var x=el('button','noprint','Remove');x.type='button';x.onclick=function(){R.imgs.splice(i,1);openReport(id)};f.appendChild(x)}im.appendChild(f)});bd.appendChild(im);
+ if(R.imgs.length)bd.appendChild(el('p','note','Key images are screenshots for illustration, not diagnostic-quality copies.'));
+ field('Impression','imp');
+ var r2=el('div','row2'),a=el('div'),b=el('div');
+ var lb=el('label','','Status'),sb=el('select');sb.id='rf-status';lb.htmlFor='rf-status';(fz?['Final']:['Draft','Final']).forEach(function(o){var p=el('option','',o);p.value=o;sb.appendChild(p)});sb.value=R.status;sb.disabled=fz;if(!fz)sb.onchange=function(){if(sb.value==='Final'){sb.value='Draft';R.status='Draft';dofreeze()}else R.status=sb.value};
+ b.appendChild(lb);b.appendChild(sb);r2.appendChild(b);bd.appendChild(r2);
+ bd.appendChild(el('p','note',fz?'This version is frozen and cannot be changed. To change anything, start an amended version. The frozen one stays as it is.':'Choosing Final in Status freezes this version at once, with no confirmation, so that it cannot be edited. There is no unfreeze, only a new amended version. Without a login or electronic signature, a frozen report is not an issued clinical report.'));
+ ms.id='rms';bd.appendChild(ms);
+ function dofreeze(){if(!(R.find.trim()||R.imp.trim())){ms.textContent='Enter findings or an impression before choosing Final.';return}
+  var now=new Date();R.fin={at:now.toISOString(),local:now.toLocaleString()};R.frozen=true;R.status='Final';
+  rhash(id,R).then(function(hx){R.fin.hash=hx;R.imgs.forEach(function(m){Object.freeze(m)});Object.freeze(R.imgs);Object.freeze(R.fin);Object.freeze(R);openReport(id);var m3=document.getElementById('rms');if(m3){m3.textContent='Frozen. This page does not store it: print or copy it now.'}})}
+ var ft2=el('div','foot noprint'),left=el('div','acts'),right=el('div','acts');
+ function btn(t,fn,cls){var x=el('button',cls||'',t);x.type='button';x.onclick=fn;return x}
+ left.appendChild(btn('Copy text',function(){var t=rtext(id);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){ms.textContent='Copied.'},function(){ms.textContent='Copy was blocked by the browser. Use Print.'})}else ms.textContent='Copy is not available here. Use Print.'}));
+ left.appendChild(btn('Print',function(){document.body.classList.add('printing-rpt');var done=function(){document.body.classList.remove('printing-rpt')};window.addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){done();ms.textContent='Printing is blocked here. Use Copy text.'}}));
+ left.appendChild(btn('Share',function(){var t=rtext(id),ttl=(R.frozen?'Final':'Draft')+' report';
+  function cp(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ms.textContent='Sharing is not available here. The report text was copied instead.'},function(){ms.textContent='Sharing and copying are blocked here.'});else ms.textContent='Sharing is not available here. Use Copy text.'}
+  if(navigator.share){try{navigator.share({title:ttl,text:t}).then(function(){ms.textContent='Shared.'},function(e){if(e&&e.name==='AbortError')ms.textContent='Share cancelled.';else cp()})}catch(e){cp()}}else cp()}));
+ if(fz&&Q.sel===Q.recs.length-1)left.appendChild(btn('Start amended version',function(){var n=JSON.parse(JSON.stringify(R));n.frozen=false;n.fin=null;n.ver=R.ver+1;n.amends=R.ver;n.status='Draft';n.t='';Q.recs.push(n);Q.sel=Q.recs.length-1;openReport(id)}));
+ right.appendChild(btn('Close',function(){rd.close()},'p'));ft2.appendChild(left);ft2.appendChild(right);rd.appendChild(ft2);
+ if(!rd.open)rd.showModal();rd._id=id}
+rd.addEventListener('close',function(){showPrev()});
+var CLIN={},cd=document.createElement('dialog');cd.className='rpt';cd.setAttribute('aria-label','Clinical history');document.body.appendChild(cd);
+function openClin(id){var s0=rstudy(id),k=rkey(id);cd.textContent='';
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+ cd.appendChild(el('div','rh','Clinical history. Demonstration software: not cleared, not for diagnostic use. Not saved anywhere: it is kept in memory in this page and is lost when you reload or close it. Do not rely on it as a medical record.'));
+ var bd=el('div','rb');cd.appendChild(bd);bd.appendChild(el('h2','','Clinical history'));
+ var mt=el('div','meta');[['Patient',s0.pn],['Study',s0.mod+'  '+s0.desc],['Date',s0.d]].forEach(function(p){var d=el('div');d.appendChild(el('b','',p[0]));d.appendChild(document.createTextNode(p[1]));mt.appendChild(d)});bd.appendChild(mt);
+ if(s0.sample)bd.appendChild(el('p','note','Sample study with synthetic data. Nothing here is about a real patient.'));
+ var l=el('label','','Clinical history / indication'),t=el('textarea','big');t.id='cl-text';l.htmlFor='cl-text';t.value=CLIN[k]||'';t.oninput=function(){CLIN[k]=t.value};bd.appendChild(l);bd.appendChild(t);
+ var ft=el('div','foot'),rt=el('div','acts'),cl=el('button','p','Close');cl.type='button';cl.onclick=function(){cd.close()};rt.appendChild(cl);ft.appendChild(el('div','acts'));ft.appendChild(rt);cd.appendChild(ft);
+ if(!cd.open)cd.showModal();t.focus()}
+document.getElementById('rp').onclick=function(){openReport(S.rid===undefined?null:S.rid)};
+document.getElementById('pvr').onclick=function(){if(dbS.sel)openReport(dbS.sel.id)};
+var _sp=showPrev;showPrev=function(){_sp();var b=document.getElementById('pvr');b.hidden=!dbS.sel;if(dbS.sel&&REP[rkey(dbS.sel.id)]){var q=REP[rkey(dbS.sel.id)],r=q.recs[q.recs.length-1],t=document.getElementById('pvt'),p=document.createElement('p');p.textContent='Report: '+(r.frozen?'Final':r.status+' (draft)')+', version '+r.ver;t.appendChild(p)}};
 
 phantom();S.i=NS>>1;
 st0={slices:S.slices,w:N,h:N,i:NS>>1,c:128,wc:40,ww:400,sp:1.5,fz:0,m1:0,nosp:0,iop:[1,0,0,0,1,0],zs:phantomZ(),po:'',warn:'',pad:null,info:{pn:'PHANTOM SAMPLE',pid:'',mod:'CT',desc:'Chest, synthetic'}};
-S.info=st0.info;SER.push(st0);renderThumbs();renderDB();showPrev();draw();
+S.info=st0.info;S.rid=null;SER.push(st0);renderThumbs();renderDB();showPrev();draw();
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function cell(tr,v){var td=el('td',v);tr.appendChild(td);return td}
+function btn(t,f){var b=el('button',t);b.type='button';b.onclick=f;return b}
+var PRICE={CT:120,MR:200,XR:40,US:60},O=[],V=[],W={bal:0,tx:[]},R=[],C=[],oid=0,vid=0,cid=0;
+function now(){return new Date().toLocaleString()}
+function walTx(d,a){W.bal+=a;W.tx.unshift({t:now(),d:d,a:a,b:W.bal})}
+function rWal(){$('w_b').textContent=W.bal;var tb=$('w_tb').tBodies[0];tb.textContent='';W.tx.forEach(function(x){var tr=el('tr');cell(tr,x.t);cell(tr,x.d);cell(tr,(x.a>0?'+':'')+x.a);cell(tr,x.b);tb.appendChild(tr)});$('w_none').hidden=W.tx.length>0}
+function rRis(){var tb=$('r_tb').tBodies[0];tb.textContent='';O.forEach(function(o){var tr=el('tr');cell(tr,o.n+(o.i?' ('+o.i+')':''));cell(tr,o.m);cell(tr,o.d);cell(tr,o.t||'');
+ var st=cell(tr,'');var sel=el('select');['Scheduled','Done','Cancelled'].forEach(function(x){var op=el('option',x);if(x===o.s)op.selected=true;sel.appendChild(op)});sel.setAttribute('aria-label','Status');sel.onchange=function(){o.s=sel.value;rRis()};st.appendChild(sel);
+ var ac=cell(tr,'');ac.appendChild(btn('Invoice',function(){if(V.some(function(v){return v.o===o.id})){$('r_e').textContent='This order already has an invoice.';return}$('r_e').textContent='';V.push({id:++vid,o:o.id,n:o.n,item:o.m+' '+o.d,amt:PRICE[o.m],paid:false});rRis()}));
+ ac.appendChild(btn('Send to teleradiology',function(){C.push({id:++cid,l:o.n,m:o.m,d:o.d,p:'Routine',r:'',s:'Unassigned'});rTele();$('r_e').textContent='Case added to the teleradiology worklist.'}));
+ ac.appendChild(btn('Delete',function(){O=O.filter(function(x){return x!==o});V=V.filter(function(v){return v.o!==o.id});rRis()}));tb.appendChild(tr)});
+ $('r_none').hidden=O.length>0;
+ var vb=$('v_tb').tBodies[0];vb.textContent='';V.forEach(function(v){var tr=el('tr');cell(tr,'INV-'+String(v.id).padStart(3,'0'));cell(tr,v.n);cell(tr,v.item);cell(tr,v.amt);cell(tr,v.paid?'Paid':'Unpaid');var ac=cell(tr,'');
+ if(!v.paid){ac.appendChild(btn('Pay from wallet',function(){if(W.bal<v.amt){$('r_e').textContent='Wallet balance is too low. Add demo credit on the Billing and wallet page.';return}$('r_e').textContent='';walTx('Paid INV-'+String(v.id).padStart(3,'0'),-v.amt);v.paid=true;rRis();rWal()}));ac.appendChild(btn('Mark paid',function(){v.paid=true;rRis()}))}
+ ac.appendChild(btn('Copy',function(){var t='Invoice INV-'+String(v.id).padStart(3,'0')+'\nPatient: '+v.n+'\nItem: '+v.item+'\nAmount: '+v.amt+' (demonstration units)\nStatus: '+(v.paid?'Paid':'Unpaid')+'\nDemonstration only, not a real invoice.';if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('r_e').textContent='Invoice text copied.'},function(){$('r_e').textContent='Copy was blocked here.'})}));vb.appendChild(tr)});
+ $('v_none').hidden=V.length>0}
+function rTele(){$('t_rl').textContent=R.length?'Readers: '+R.join(', '):'No readers yet.';var f=$('t_f').value,tb=$('t_tb').tBodies[0];tb.textContent='';
+ C.filter(function(c){return!f||c.s===f}).forEach(function(c){var tr=el('tr');cell(tr,c.l);cell(tr,c.m);cell(tr,c.d);cell(tr,c.p);
+ var rc=cell(tr,'');var sel=el('select');sel.setAttribute('aria-label','Reader');var o0=el('option','Unassigned');o0.value='';sel.appendChild(o0);R.forEach(function(r){var op=el('option',r);op.value=r;if(r===c.r)op.selected=true;sel.appendChild(op)});sel.onchange=function(){c.r=sel.value;if(c.s!=='Reported')c.s=c.r?'Assigned':'Unassigned';rTele()};rc.appendChild(sel);
+ cell(tr,c.s);var ac=cell(tr,'');if(c.s==='Assigned')ac.appendChild(btn('Mark reported',function(){c.s='Reported';rTele()}));ac.appendChild(btn('Remove',function(){C=C.filter(function(x){return x!==c});rTele()}));tb.appendChild(tr)});
+ $('t_none').hidden=C.length>0}
+$('r_add').onclick=function(){var n=$('r_n').value.trim(),d=$('r_d').value.trim();if(!n||!d){$('r_e').textContent='Enter a patient name and a description.';return}$('r_e').textContent='';O.push({id:++oid,n:n,i:$('r_i').value.trim(),m:$('r_m').value,d:d,t:$('r_t').value.replace('T',' '),s:'Scheduled'});['r_n','r_i','r_d'].forEach(function(i){$(i).value=''});rRis()};
+$('w_add').onclick=function(){var a=Math.floor(Number($('w_a').value));if(!(a>=1&&a<=100000)){$('w_e').textContent='Enter a whole amount from 1 to 100000.';return}$('w_e').textContent='';walTx('Demo credit added',a);$('w_a').value='';rWal()};
+$('t_radd').onclick=function(){var n=$('t_rn').value.trim();if(n&&R.indexOf(n)<0){R.push(n);$('t_rn').value='';rTele()}};
+$('t_add').onclick=function(){var l=$('t_l').value.trim();if(!l){$('t_e').textContent='Enter a case label.';return}$('t_e').textContent='';C.push({id:++cid,l:l,m:$('t_m').value,d:$('t_d').value.trim(),p:$('t_p').value,r:'',s:'Unassigned'});$('t_l').value='';$('t_d').value='';rTele()};
+$('t_f').onchange=rTele;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
+$('s_cl').onclick=function(){$('s_t').value=''};
+$('s_cp').onclick=function(){var t=$('s_t').value;if(!t)return;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('s_m').textContent='Copied.'},function(){$('s_m').textContent='Copy was blocked here. Select the text and copy it yourself.'});else{$('s_t').select();$('s_m').textContent='Select the text and copy it yourself.'}};
+$('s_go').onclick=function(){if(!SR){$('s_m').textContent='This browser has no speech recognition. Try Chrome or Edge, or type in the box.';return}
+ if(on){rec.stop();return}
+ rec=new SR();rec.lang=$('s_l').value;rec.continuous=true;rec.interimResults=false;
+ rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){var b=$('s_t');b.value+=(b.value&&!/\s$/.test(b.value)?' ':'')+t.trim()}};
+ rec.onerror=function(e){$('s_m').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access was blocked. Allow it in the browser, or open this page on its own address.':'Speech recognition stopped: '+e.error+'.'};
+ rec.onend=function(){on=false;$('s_go').textContent='Start dictation'};
+ try{rec.start();on=true;$('s_go').textContent='Stop dictation';$('s_m').textContent='Listening. Speak, then press Stop.'}catch(x){$('s_m').textContent='Could not start dictation.'}};
+rRis();rWal();rTele();
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+function cell(tr,v){var td=el('td',v);tr.appendChild(td);return td}
+function btn(t,f){var b=el('button',t);b.type='button';b.onclick=f;return b}
+var BASE='',TOK='',CAP=250*1024*1024,busy=false;
+function msg(t){$('c_m').textContent=t}
+function val(o,t){var x=o&&o[t];return x&&x.Value&&x.Value.length?x.Value:[]}
+function s1(o,t){var v=val(o,t)[0];if(v&&typeof v==='object')v=v.Alphabetic||'';return v==null?'':String(v).replace(/\^/g,' ').trim()}
+function fdate(d){return /^\d{8}$/.test(d)?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):d}
+function okUrl(u){return /^https:\/\//i.test(u)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(u)}
+function hdr(acc){return{'Authorization':'Bearer '+TOK,'Accept':acc}}
+function fail(e,what){if(e&&e.status===401)return msg('The server rejected the token (401). It may have expired. Get a new one and connect again.');if(e&&e.status===403)return msg('Access denied (403). The account needs read access to this DICOM store.');if(e&&e.status===404)return msg('Not found (404). Check the DICOMweb address.');if(e&&e.status)return msg(what+' failed with status '+e.status+'.');if(e&&e.cap)return msg(e.message);msg('Could not reach the server. Check the address. The server may not allow requests from this page (CORS), or this embedded page may not be allowed to make network requests. Try opening the page on its own address.')}
+function getJson(path){return fetch(BASE+path,{headers:hdr('application/dicom+json'),credentials:'omit',cache:'no-store'}).then(function(r){if(r.status===204)return[];if(!r.ok){var e=new Error('http');e.status=r.status;throw e}return r.json()})}
+function studies(){msg('Listing studies...');$('c_sc').hidden=true;
+ getJson('/studies?limit=50&includefield=00081030&includefield=00080061&includefield=00201208').then(function(a){
+  var tb=$('c_tb').tBodies[0];tb.textContent='';
+  a.forEach(function(o){var uid=s1(o,'0020000D');if(!uid)return;var tr=el('tr');cell(tr,s1(o,'00100010')||'(no name)');cell(tr,s1(o,'00100020'));cell(tr,fdate(s1(o,'00080020')));cell(tr,val(o,'00080061').join(', '));cell(tr,s1(o,'00081030'));cell(tr,s1(o,'00201208'));cell(tr,'').appendChild(btn('Series',function(){series(uid,s1(o,'00100010'))}));tb.appendChild(tr)});
+  $('c_none').textContent=a.length?'':'No studies found in this store.';$('c_none').hidden=!!a.length&&true;if(!a.length)$('c_none').hidden=false;
+  msg(a.length?'Connected. '+a.length+' stud'+(a.length===1?'y':'ies')+' listed (first 50 at most).':'Connected.')
+ }).catch(function(e){fail(e,'Listing studies')})}
+function series(uid,pn){msg('Listing series...');
+ getJson('/studies/'+encodeURIComponent(uid)+'/series?includefield=0008103E&includefield=00201209').then(function(a){
+  var tb=$('c_st').tBodies[0];tb.textContent='';
+  a.forEach(function(o){var su=s1(o,'0020000E');if(!su)return;var tr=el('tr');cell(tr,s1(o,'00200011'));cell(tr,s1(o,'00080060'));cell(tr,s1(o,'0008103E'));cell(tr,s1(o,'00201209'));cell(tr,'').appendChild(btn('Open in viewer',function(){open(uid,su)}));tb.appendChild(tr)});
+  $('c_sc').hidden=false;msg(a.length?'Choose a series to open.':'No series found.');$('c_sc').scrollIntoView({block:'nearest'})
+ }).catch(function(e){fail(e,'Listing series')})}
+function find(h,n,from){var l=n.length,max=h.length-l;outer:for(var i=from;i<=max;i++){for(var j=0;j<l;j++)if(h[i+j]!==n[j])continue outer;return i}return -1}
+function bytes(t){var a=new Uint8Array(t.length);for(var i=0;i<t.length;i++)a[i]=t.charCodeAt(i)&255;return a}
+function multipart(buf,ct){var m=/boundary="?([^";]+)"?/i.exec(ct||'');if(!m)throw new Error('The server did not send a multipart response.');var b=bytes('--'+m[1]),parts=[],i=find(buf,b,0);
+ while(i>=0){var s0=i+b.length;if(buf[s0]===45&&buf[s0+1]===45)break;var n=find(buf,b,s0);if(n<0)break;var hs=find(buf,bytes('\r\n\r\n'),s0);if(hs>=0&&hs<n){var e=n;if(buf[e-2]===13&&buf[e-1]===10)e-=2;parts.push(buf.subarray(hs+4,e))}i=n}return parts}
+function read(r){var len=Number(r.headers.get('content-length'))||0;if(len>CAP){var e=new Error('This series is larger than the '+Math.round(CAP/1048576)+' MB limit of this demonstration.');e.cap=1;throw e}
+ if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){if(b.byteLength>CAP){var e=new Error('This series is larger than the '+Math.round(CAP/1048576)+' MB limit of this demonstration.');e.cap=1;throw e}return new Uint8Array(b)});
+ var rd=r.body.getReader(),ch=[],tot=0;return(function pump(){return rd.read().then(function(x){if(x.done){var o=new Uint8Array(tot),p=0;ch.forEach(function(c){o.set(c,p);p+=c.length});return o}tot+=x.value.length;if(tot>CAP){rd.cancel();var e=new Error('This series is larger than the '+Math.round(CAP/1048576)+' MB limit of this demonstration.');e.cap=1;throw e}ch.push(x.value);return pump()})})()}
+function open(uid,su){if(busy)return;busy=true;msg('Downloading the series...');
+ fetch(BASE+'/studies/'+encodeURIComponent(uid)+'/series/'+encodeURIComponent(su),{headers:hdr('multipart/related; type="application/dicom"; transfer-syntax=*'),credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok){var e=new Error('http');e.status=r.status;throw e}var ct=r.headers.get('content-type');return read(r).then(function(buf){return multipart(buf,ct)})}).then(function(parts){
+  if(!parts.length)throw new Error('The server returned no images.');
+  var files=parts.map(function(p,i){return new File([p],'cloud-'+i+'.dcm',{type:'application/dicom'})});
+  msg('Opening '+files.length+' image(s)...');$('home').click();window.__nvLoad(files);setTimeout(function(){var v=$('viewer');if(v)v.scrollIntoView()},50);
+ }).catch(function(e){if(e&&e.message&&!e.status&&!e.cap&&e.name!=='TypeError')msg(e.message);else fail(e,'Download')}).then(function(){busy=false})}
+$('c_go').onclick=function(){var u=$('c_u').value.trim().replace(/\/+$/,''),t=$('c_t').value.trim();
+ if(!okUrl(u+'/')){msg('Enter a DICOMweb address that starts with https://.');return}
+ if(!t){msg('Paste an access token.');return}
+ BASE=u;TOK=t;studies()};
+$('c_x').onclick=function(){BASE='';TOK='';$('c_t').value='';$('c_tb').tBodies[0].textContent='';$('c_st').tBodies[0].textContent='';$('c_sc').hidden=true;$('c_none').textContent='Not connected.';$('c_none').hidden=false;msg('Disconnected. The token was cleared from this page.')};
 })();
 </script>
 </body>
